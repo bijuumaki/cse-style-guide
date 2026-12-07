@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF9F4">
+<meta name="color-scheme" content="light dark">
+<title>CSE Style Guide: A Working Reference (CSE Manual, 9th Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('cse-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0A1A2F':'#FBF9F4')}catch(e){}</script>
+<style>
+:root{--bar:60px;--bg:#FBF9F4;--surface:#FFFEFB;--text:#1E2B3A;--muted:#566677;--line:#E7E1D3;--line2:#A9A292;--accent:#0E8C85;--accent-ink:#0A6D68;--tint:#E2F2F0;--pink:#C2255C;--pinktint:#FBE6EE;--shadow:0 1px 2px rgba(30,43,58,.06),0 6px 20px rgba(30,43,58,.06)}
+[data-theme=dark]{--bg:#0A1A2F;--surface:#1B3355;--text:#E6EAEE;--muted:#A7B2BC;--line:rgba(75,97,119,.6);--line2:#4B6177;--accent:#2DD4BF;--accent-ink:#52E3D0;--tint:rgba(45,212,191,.14);--pink:#F58FBA;--pinktint:rgba(245,143,186,.14);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-track{background:transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Mulish',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.7;transition:background .25s,color .25s}
+a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--accent)}
+a.seen,a.ext:visited{color:var(--pink)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:transparent}
+.progress i{display:block;height:100%;width:0;background:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .brand{font-weight:800;letter-spacing:.2px}
+.topbar .brand b{color:var(--accent-ink)}
+.sp{flex:1}
+.curtxt{display:none}
+.ibtn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-weight:700;font-size:.9rem}
+.ibtn:hover{border-color:var(--accent)}
+.ibtn svg{width:18px;height:18px;stroke:var(--accent-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu{display:none}
+#theme{width:40px;padding:0;justify-content:center;border-radius:14px;corner-shape:squircle}
+.moon{display:none}[data-theme=dark] .moon{display:block}[data-theme=dark] .sun{display:none}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.side{position:sticky;top:calc(var(--bar) + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar) - env(safe-area-inset-top,0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;overflow:auto;padding:22px 16px 28px 20px;border-right:1px solid var(--line)}
+.filter{-webkit-appearance:none;appearance:none;width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);padding:0 14px;font:inherit;font-size:16px}
+.filter::placeholder{color:var(--muted)}
+.cov{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 10px;font-size:.85rem;color:var(--muted);font-weight:600}
+.cov button{background:none;border:0;color:var(--accent-ink);cursor:pointer;font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+.navlist,.sub,.cards{list-style:none;margin:0;padding:0}
+.nav-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;line-height:1.3}
+.nav-link:hover{background:var(--tint);color:var(--text)}
+.nav-link .num{font-weight:800;font-size:.78rem;min-width:22px;color:var(--accent-ink)}
+.nav-link .ttl{flex:1}
+.nav-row{display:flex;align-items:center;gap:2px}
+.nav-row .nav-link{flex:1;min-width:0}
+.tick-gap{width:30px;flex:none}
+.tick{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;position:relative;flex:none;border-radius:50%}
+.tick::before{content:"";position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line2)}
+.tick:hover::before{border-color:var(--accent)}
+.nav-item.seen .tick::before{border-color:var(--pink);background:var(--pink)}
+.nav-item.seen .tick::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:9px;box-sizing:border-box;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:translate(calc(-50% + 2px),calc(-58% + 1.6px)) rotate(45deg)}
+.unf{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--accent);background:none;color:var(--accent-ink);font-weight:800;font-size:.88rem;cursor:pointer}
+.unf:hover{background:var(--tint)}
+.unf.on{border-color:var(--pink);color:var(--pink)}
+.unf.on:hover{background:var(--pinktint)}
+
+.nav-item.seen .nav-link{color:var(--pink)}
+.nav-item.seen .nav-link .num{color:var(--pink)}
+.nav-item.active .nav-link,.nav-item.active .nav-link:hover{background:transparent;color:var(--pink);font-weight:800;box-shadow:none}
+.nav-item.active .nav-link .num{color:var(--pink)}
+.nav-item.active.seen .nav-link{color:var(--pink)}
+.sub{display:none;margin:2px 0 8px 42px;border-left:2px solid var(--line)}
+.nav-item.active .sub{display:block}
+.sub a{display:block;padding:4px 12px;font-size:.85rem;line-height:1.35;color:var(--muted);text-decoration:none}
+.sub a:hover,.sub a.on{color:var(--accent-ink)}
+.sub a.on{font-weight:700}
+.hint{margin-top:18px;font-size:.8rem;color:var(--muted)}
+.hint kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;background:var(--surface)}
+main{padding:0 max(clamp(18px,4vw,56px),env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom,0px)) max(clamp(18px,4vw,56px),env(safe-area-inset-left));min-width:0;overflow-wrap:break-word}
+.cover{padding:56px 0 40px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.pill{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--tint);padding:5px 12px;border-radius:999px}
+.cover h1{font-size:clamp(2.2rem,5.4vw,3.4rem);line-height:1.1;margin:16px 0 12px;font-weight:800;letter-spacing:-.01em}
+.cover h1 span{color:var(--accent-ink)}
+.cover .sub2{font-size:1.15rem;color:var(--muted);font-style:italic;max-width:640px;margin:0 0 6px}
+.cover .meta{color:var(--muted);font-size:.9rem;margin:0 0 22px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--accent);color:var(--accent-ink)}
+.btn.p{background:var(--accent);color:#06322F}
+.btn.p:hover{filter:brightness(1.06);color:#06322F}
+.btn:hover{background:var(--tint)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:2px;height:100%;padding:16px 18px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.cnum{font-weight:800;font-size:.8rem;color:var(--accent-ink);letter-spacing:.08em}
+.ctitle{font-weight:800;line-height:1.3}
+.cdesc{font-size:.88rem;color:var(--muted);line-height:1.45}
+.card-item.seen .cnum,.card-item.seen .ctitle{color:var(--pink)}
+.card-item.seen .card{border-color:var(--pink);background:var(--pinktint)}
+.none{display:none;color:var(--muted);margin-top:14px}
+.toc{position:relative;max-width:780px;padding:56px 0 44px;border-bottom:1px solid var(--line);overflow:hidden}
+.wave{position:absolute;top:-30px;right:-70px;width:min(480px,78%);height:auto;color:var(--accent);opacity:.55;pointer-events:none}
+.toc h2{position:relative;font-size:clamp(2.5rem,7vw,3.8rem);line-height:1.06;font-weight:800;letter-spacing:-.015em;margin:0 0 22px}
+.toc-list{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px 40px}
+.toc-link{display:flex;align-items:stretch;gap:16px;text-decoration:none;color:var(--text);padding:2px 0}
+.toc-bar{width:7px;flex:none;border-radius:4px;background:var(--accent);transition:transform .15s}
+.toc-num{flex:none;min-width:76px;display:flex;align-items:center;font-size:clamp(2.4rem,6vw,3rem);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.toc-txt{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.toc-t{font-weight:800;font-size:1.02rem;line-height:1.3}
+.toc-d{font-size:.88rem;color:var(--muted);line-height:1.45}
+.toc-item.seen .toc-bar{background:var(--pink)}
+.toc-item.seen .toc-num,.toc-item.seen .toc-t{color:var(--pink)}
+@media (hover:hover){.toc-link:hover .toc-bar{transform:scaleX(1.5)}.toc-link:hover .toc-t{color:var(--accent-ink)}.toc-item.seen .toc-link:hover .toc-t{color:var(--pink)}}
+@media (max-width:480px){.wave{width:90%;right:-90px;top:-40px}.toc-num{min-width:64px}}
+@media (forced-colors:active){.wave{display:none}.toc-bar{background:Highlight}}
+.sec{max-width:780px;padding:52px 0 8px;border-bottom:1px solid var(--line)}
+.sec-h .kicker{font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.sec h2{font-size:clamp(1.7rem,3.6vw,2.2rem);line-height:1.2;margin:6px 0 20px;font-weight:800}
+.sec h3{font-size:1.2rem;margin:34px 0 8px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px}
+.sec h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none}
+.sec p{margin:0 0 14px}
+.sec ul,.sec ol{padding-left:1.4em;margin:0 0 16px}
+.sec li{margin:5px 0}
+.sec li::marker{color:var(--accent-ink);font-weight:800}
+.analogy{background:var(--tint);border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;margin:18px 0 !important}
+.analogy strong:first-child{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;margin:14px 0 20px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5}
+th{background:var(--tint);color:var(--text);text-align:left;font-weight:800;white-space:nowrap}
+th,td{padding:10px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+td.seecol{white-space:nowrap}
+blockquote{margin:6px 0 16px;padding:12px 16px;border-left:5px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;box-shadow:var(--shadow);overflow-wrap:anywhere}
+blockquote p{margin:0}
+code{font:inherit;font-weight:700;background:var(--tint);padding:1px 7px;border-radius:7px;font-size:.92em}
+.checklist{list-style:none;padding:0 !important}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:8px 12px;border-radius:12px}
+.chk:hover{background:var(--tint)}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin-top:3px;border:2px solid var(--accent);border-radius:7px;background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--accent)}
+.chk input:checked::after{content:"";width:6px;height:11px;box-sizing:border-box;border:solid #06322F;border-width:0 2.5px 2.5px 0;transform:translate(.6px,-1.25px) rotate(45deg)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2)}
+.fig{margin:22px 0;padding:14px 14px 10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.fig{overflow-x:auto}.dg{min-width:600px}
+.swipe{display:none}
+.fig figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;text-align:center}
+.dg{width:100%;height:auto;display:block;font-family:'Mulish',system-ui,sans-serif}
+.dg .e{fill:none;stroke:var(--line2);stroke-width:1.5}
+.dg .ah{fill:var(--line2)}
+.dg .bx{fill:var(--surface);stroke:var(--line2);stroke-width:1.5}
+.dg .bx.main{fill:var(--tint);stroke:var(--accent);stroke-width:2.5}
+.dg .t{fill:var(--text);font-size:13px;font-weight:600}
+.dg .t.b{font-weight:800}
+.dg .q{fill:var(--muted);font-size:11.5px}
+.dg .dt{fill:var(--text);font-size:15px;font-weight:800}
+.dg a{cursor:pointer}
+.dg a:hover .bx{stroke:var(--accent);stroke-width:2.5}
+.dg a:hover .t{fill:var(--accent-ink)}
+.pn{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 28px;margin:36px 0 36px;padding-top:18px;border-top:1px solid var(--line)}
+.pn a{display:inline-flex;align-items:baseline;gap:8px;max-width:48%;color:var(--accent-ink);font-weight:700;text-decoration:none;line-height:1.4}
+.pn a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.pn .ar{font-weight:800;flex:none;transition:transform .15s}
+.pn-prev:hover .ar{transform:translateX(-3px)}.pn-next:hover .ar{transform:translateX(3px)}
+.pn-next{margin-left:auto;text-align:right}
+.pn a.seen,.pn a.seen:hover{color:var(--pink)}
+.end{height:1px}
+html.js .pg{display:none}html.js .pg.cur{display:block}
+.sec{border-bottom:0}.toc{border-bottom:0}
+.sec a.ext{overflow-wrap:anywhere}
+.foot{max-width:780px;padding:28px 0;color:var(--muted);font-size:.88rem}
+.totop{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#06322F;font-weight:800;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.totop.on{opacity:1;pointer-events:auto}
+.scrim{display:none}
+@media (min-width:921px) and (max-width:1100px){.layout{grid-template-columns:250px minmax(0,1fr)}.side{padding-left:14px;padding-right:12px}}
+@media (max-width:920px){
+ #menu{display:inline-flex}
+ .layout{display:block}
+ .sp{display:none}
+ .topbar .brand{display:none}
+ .curtxt{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:.92rem;color:var(--muted)}
+ .side{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(340px,88vw);height:auto;background:var(--bg);transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility 0s .25s;padding:max(20px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left));box-shadow:var(--shadow)}
+ body.nav-open{overflow:hidden}
+ body.nav-open .side{transform:none;visibility:visible;transition:transform .25s}
+ body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:45;background:rgba(5,12,24,.55)}
+ .pn{flex-direction:column;align-items:stretch}
+ .pn a{max-width:100%}
+ .pn-next{margin-left:0;text-align:left}
+ .cover{padding-top:36px}
+}
+@media (max-width:700px){
+ .swipe{display:inline}
+ .sec{padding-top:40px}
+ .sec h3{font-size:1.1rem}
+ th,td{padding:9px 11px}
+ table{font-size:.88rem}
+ .cta .btn{flex:1 1 auto;text-align:center}
+}
+@media (max-width:480px){body{font-size:16.5px}.ibtn{padding:0 12px}.cover h1{font-size:2.3rem}}
+@media (max-height:520px) and (orientation:landscape){:root{--bar:48px}.ibtn{height:36px}.cover{padding-top:24px}}
+@media (pointer:coarse){
+ .tick-gap{width:44px}
+ .nav-link{padding:12px 10px}
+ .sub a{padding:10px 12px}
+ .tick{width:44px;height:44px}
+ .ibtn,.btn,.unf{min-height:44px}
+ #theme{width:44px;min-width:44px}
+ .nav-link{min-height:44px}
+ .pn a{min-height:44px;align-items:center}
+ .chk{padding:11px 12px}
+ .totop{width:52px;height:52px}
+ .nav-row{gap:0}
+}
+@media (hover:none){
+ .card:hover{transform:none;border-color:var(--line)}
+ .nav-link:hover{background:transparent;color:var(--muted)}
+ .chk:hover,.btn:hover,.unf:hover{background:transparent}
+}
+@media (forced-colors:active){
+ .progress i{background:Highlight}
+ .tick::before{border:2px solid ButtonText}
+ .nav-item.seen .tick::before{background:Highlight;border-color:Highlight}
+ .card,.table-wrap,.fig,.pn a,blockquote,.analogy{border:1px solid CanvasText;box-shadow:none}
+ a{color:LinkText}a.seen,a.ext:visited{color:VisitedText}
+ .chk input{border-color:ButtonText}.chk input:checked{background:Highlight}
+ .dg .bx,.dg .e{stroke:CanvasText}.dg .t,.dg .q,.dg .dt{fill:CanvasText}
+ .nav-item.active .nav-link{outline:2px solid Highlight;color:LinkText}
+}
+@media print{html.js .pg{display:block!important}.topbar,.side,.progress,.totop,.pn,.cta{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<header class="topbar">
+ <button class="ibtn" id="menu" aria-label="Open contents" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Contents</button>
+ <span class="curtxt" id="curtxt" aria-live="polite">CSE Style Guide</span>
+ <a class="brand" href="#s1" style="text-decoration:none;color:inherit">CSE <b>Style Guide</b></a>
+ <span class="sp"></span>
+ <button class="ibtn" id="theme" aria-label="Switch between day and night mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+<div class="layout" id="top">
+<aside class="side" id="side" aria-label="Contents">
+ <input class="filter" id="filter" type="search" placeholder="Find a section…" aria-label="Find a section">
+
+ <nav aria-label="Sections"><ul class="navlist" id="navlist">
+<li class="nav-item" data-n="1" data-title="how to use this guide scope, order of authority, and where to look"><div class="nav-row"><a class="nav-link" href="#s1"><span class="num">01</span><span class="ttl">How to Use This Guide</span></a></div><ul class="sub"><li><a href="#s1-who-uses-cse-style">Who uses CSE style</a></li><li><a href="#s1-order-of-authority">Order of authority</a></li><li><a href="#s1-how-the-manual-is-organized">How the manual is organized</a></li><li><a href="#s1-where-to-look-in-this-guide">Where to look in this guide</a></li></ul></li>
+<li class="nav-item" data-n="2" data-title="what changed in the 9th edition new reference rules, ai chapter, tables and figures"><div class="nav-row"><a class="nav-link" href="#s2"><span class="num">02</span><span class="ttl">What Changed in the 9th Edition</span></a></div></li>
+<li class="nav-item" data-n="3" data-title="anatomy of a scientific paper title, abstract, imrad, back matter, copyright"><div class="nav-row"><a class="nav-link" href="#s3"><span class="num">03</span><span class="ttl">Anatomy of a Scientific Paper</span></a></div><ul class="sub"><li><a href="#s3-front-matter">Front matter</a></li><li><a href="#s3-body-imrad">Body: IMRaD</a></li><li><a href="#s3-back-matter">Back matter</a></li><li><a href="#s3-headings">Headings</a></li><li><a href="#s3-copyright-and-reuse-chapter-3">Copyright and reuse (Chapter 3)</a></li></ul></li>
+<li class="nav-item" data-n="4" data-title="prose style, word choice, and inclusive language voice, tense, word choice, inclusive language"><div class="nav-row"><a class="nav-link" href="#s4"><span class="num">04</span><span class="ttl">Prose Style, Word Choice, and Inclusive Language</span></a></div><ul class="sub"><li><a href="#s4-core-habits">Core habits</a></li><li><a href="#s4-voice-and-person">Voice and person</a></li><li><a href="#s4-tense">Tense</a></li><li><a href="#s4-words-that-are-often-confused">Words that are often confused</a></li><li><a href="#s4-inclusive-and-precise-language-new-empha">Inclusive and precise language (new emphasis in the 9th edition)</a></li><li><a href="#s4-american-versus-british-conventions">American versus British conventions</a></li></ul></li>
+<li class="nav-item" data-n="5" data-title="spelling, punctuation, and capitalization hyphens, dashes, serial comma, sentence-style capitals"><div class="nav-row"><a class="nav-link" href="#s5"><span class="num">05</span><span class="ttl">Spelling, Punctuation, and Capitalization</span></a></div><ul class="sub"><li><a href="#s5-spelling-and-word-formation">Spelling and word formation</a></li><li><a href="#s5-punctuation">Punctuation</a></li><li><a href="#s5-capitalization">Capitalization</a></li></ul></li>
+<li class="nav-item" data-n="6" data-title="names, abbreviations, and symbols eponyms, defining abbreviations, special characters"><div class="nav-row"><a class="nav-link" href="#s6"><span class="num">06</span><span class="ttl">Names, Abbreviations, and Symbols</span></a></div><ul class="sub"><li><a href="#s6-personal-names">Personal names</a></li><li><a href="#s6-abbreviations">Abbreviations</a></li><li><a href="#s6-symbols-and-special-characters">Symbols and special characters</a></li></ul></li>
+<li class="nav-item" data-n="7" data-title="numbers, units, mathematics, and statistics numerals, si units, math, statistics"><div class="nav-row"><a class="nav-link" href="#s7"><span class="num">07</span><span class="ttl">Numbers, Units, Mathematics, and Statistics</span></a></div><ul class="sub"><li><a href="#s7-numerals-or-words">Numerals or words</a></li><li><a href="#s7-formatting-numbers">Formatting numbers</a></li><li><a href="#s7-units">Units</a></li><li><a href="#s7-mathematical-expressions">Mathematical expressions</a></li><li><a href="#s7-statistics">Statistics</a></li></ul></li>
+<li class="nav-item" data-n="8" data-title="dates, time, geography, type styles, and quotations dates, places, type styles, quotations"><div class="nav-row"><a class="nav-link" href="#s8"><span class="num">08</span><span class="ttl">Dates, Time, Geography, Type Styles, and Quotations</span></a></div><ul class="sub"><li><a href="#s8-dates-and-times">Dates and times</a></li><li><a href="#s8-geographic-designations">Geographic designations</a></li><li><a href="#s8-type-styles">Type styles</a></li><li><a href="#s8-quotations">Quotations</a></li></ul></li>
+<li class="nav-item" data-n="9" data-title="scientific nomenclature: organisms, genes, chemicals, drugs, and diseases species, genes, chemicals, drugs, diseases"><div class="nav-row"><a class="nav-link" href="#s9"><span class="num">09</span><span class="ttl">Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span></a></div><ul class="sub"><li><a href="#s9-organisms-chapter-22">Organisms (Chapter 22)</a></li><li><a href="#s9-genes-and-proteins-chapter-21">Genes and proteins (Chapter 21)</a></li><li><a href="#s9-chemicals-and-elements-chapter-17">Chemicals and elements (Chapter 17)</a></li><li><a href="#s9-drugs-chapter-20">Drugs (Chapter 20)</a></li><li><a href="#s9-diseases-chapter-24-and-anatomy-chapter-">Diseases (Chapter 24) and anatomy (Chapter 23)</a></li></ul></li>
+<li class="nav-item" data-n="10" data-title="tables and figures tables, figures, accessibility"><div class="nav-row"><a class="nav-link" href="#s10"><span class="num">10</span><span class="ttl">Tables and Figures</span></a></div><ul class="sub"><li><a href="#s10-choosing-between-them">Choosing between them</a></li><li><a href="#s10-tables">Tables</a></li><li><a href="#s10-figures">Figures</a></li><li><a href="#s10-mini-checklist-before-submission">Mini-checklist before submission</a></li></ul></li>
+<li class="nav-item" data-n="11" data-title="citation systems: choosing one and citing in the text three systems and in-text citing, with a flowchart"><div class="nav-row"><a class="nav-link" href="#s11"><span class="num">11</span><span class="ttl">Citation Systems: Choosing One and Citing in the Text</span></a></div><ul class="sub"><li><a href="#s11-the-three-systems-side-by-side">The three systems side by side</a></li><li><a href="#s11-in-text-rules-that-save-the-most-red-ink">In-text rules that save the most red ink</a></li></ul></li>
+<li class="nav-item" data-n="12" data-title="reference list formats with examples reference templates with real examples"><div class="nav-row"><a class="nav-link" href="#s12"><span class="num">12</span><span class="ttl">Reference List Formats with Examples</span></a></div><ul class="sub"><li><a href="#s12-general-rules-for-every-reference">General rules for every reference</a></li><li><a href="#s12-templates-by-source-type">Templates by source type</a></li><li><a href="#s12-worked-examples">Worked examples</a></li><li><a href="#s12-the-same-article-in-the-three-systems">The same article in the three systems</a></li></ul></li>
+<li class="nav-item" data-n="13" data-title="digital sources, preprints, ai use, and publication ethics digital sources, ai use, ethics"><div class="nav-row"><a class="nav-link" href="#s13"><span class="num">13</span><span class="ttl">Digital Sources, Preprints, AI Use, and Publication Ethics</span></a></div><ul class="sub"><li><a href="#s13-online-sources-and-links">Online sources and links</a></li><li><a href="#s13-preprints-data-and-software">Preprints, data, and software</a></li><li><a href="#s13-artificial-intelligence-tools">Artificial intelligence tools</a></li><li><a href="#s13-journal-metrics">Journal metrics</a></li><li><a href="#s13-ethics-checkpoints">Ethics checkpoints</a></li></ul></li>
+<li class="nav-item" data-n="14" data-title="common errors and fixes common errors and quick fixes"><div class="nav-row"><a class="nav-link" href="#s14"><span class="num">14</span><span class="ttl">Common Errors and Fixes</span></a></div></li>
+<li class="nav-item" data-n="15" data-title="one-page checklist and where to look checklist, workflow, sources"><div class="nav-row"><a class="nav-link" href="#s15"><span class="num">15</span><span class="ttl">One-Page Checklist and Where to Look</span></a></div><ul class="sub"><li><a href="#s15-checklist">Checklist</a></li><li><a href="#s15-where-to-look-in-the-manual">Where to look in the manual</a></li><li><a href="#s15-about-this-guide-and-its-sources">About this guide and its sources</a></li></ul></li>
+ </ul></nav>
+ <p class="hint">Keys: <kbd>j</kbd> next, <kbd>k</kbd> previous, <kbd>/</kbd> find</p>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main id="main">
+
+<section class="sec pg" id="s1" data-n="1"><header class="sec-h"><span class="kicker">Section 01 of 15</span><h2>How to Use This Guide</h2></header><p>This guide condenses the working rules of CSE style into about 15 pages you can keep open beside a manuscript. It is a paraphrased summary written for study and drafting, not a reproduction of the manual. For edge cases, exact rule wording, or examples you plan to quote, check the matching chapter of <em>The CSE Manual</em>, 9th edition (chapter numbers are given throughout).</p>
+<p class="analogy"><strong>Analogy: the lab SOP binder.</strong> A lab keeps a standard operating procedure so that results from different benches can be compared. CSE does the same for text. If every paper writes "5 mm", <em>Mus musculus</em>, and "Smith J" in the same way, readers, indexers, and databases stop tripping over formatting and can focus on the science.</p>
+<h3 id="s1-who-uses-cse-style">Who uses CSE style</h3>
+<p>CSE is the style recommended by the Council of Science Editors for biology and other sciences. The 9th edition (2024) was produced with The University of Chicago Press and is billed as the scientific companion to <em>The Chicago Manual of Style</em>. Many journals adopt it fully; others adopt only its citation formats or its nomenclature rules.</p>
+<h3 id="s1-order-of-authority">Order of authority</h3>
+<p>When two sources disagree, the higher one wins:</p>
+<ol>
+<li><strong>The target journal's instructions for authors.</strong> Always first.</li>
+<li><strong>The CSE Manual.</strong> Fills every gap the journal leaves open.</li>
+<li><strong>A standard dictionary</strong> named by your publisher, for spelling and hyphenation.</li>
+<li><strong>The field's nomenclature body</strong> (for example IUPAC for chemicals, ICZN/ICN for organisms, gene committees for genes), which CSE itself defers to.</li>
+</ol>
+<h3 id="s1-how-the-manual-is-organized">How the manual is organized</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Chapters</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Publishing Fundamentals</td>
+<td>1–3</td>
+<td>Elements of a publication, publication policies, copyright</td>
+</tr>
+<tr>
+<td>2. General Style Conventions</td>
+<td>4–14</td>
+<td>Symbols, punctuation, spelling, prose, names, capitalization, type styles, abbreviations, numbers and units, dates, geography</td>
+</tr>
+<tr>
+<td>3. Special Scientific Conventions</td>
+<td>15–26</td>
+<td>Electromagnetic spectrum, chemistry, drugs, genes, taxonomy, anatomy, disease names, earth and astronomy</td>
+</tr>
+<tr>
+<td>4. Technical Elements of Publications</td>
+<td>27 onward</td>
+<td>Journal style and format, references (Chapter 29), and related production topics</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s1-where-to-look-in-this-guide">Where to look in this guide</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If you need to…</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lay out a paper, title, and abstract</td>
+<td>Section <a class="xref" href="#s3">3</a></td>
+</tr>
+<tr>
+<td>Fix wording, tone, or inclusive language</td>
+<td>Section <a class="xref" href="#s4">4</a></td>
+</tr>
+<tr>
+<td>Settle punctuation, spelling, capitals</td>
+<td>Section <a class="xref" href="#s5">5</a></td>
+</tr>
+<tr>
+<td>Handle names, abbreviations, symbols</td>
+<td>Section <a class="xref" href="#s6">6</a></td>
+</tr>
+<tr>
+<td>Format numbers, units, statistics</td>
+<td>Section <a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td>Write dates, times, places, quotations</td>
+<td>Section <a class="xref" href="#s8">8</a></td>
+</tr>
+<tr>
+<td>Italicize species and genes correctly</td>
+<td>Section <a class="xref" href="#s9">9</a></td>
+</tr>
+<tr>
+<td>Build a table or figure</td>
+<td>Section <a class="xref" href="#s10">10</a></td>
+</tr>
+<tr>
+<td>Cite sources</td>
+<td>Sections <a class="xref" href="#s11">11</a>–<a class="xref" href="#s12">12</a></td>
+</tr>
+<tr>
+<td>Check a draft before submitting</td>
+<td>Sections <a class="xref" href="#s14">14</a>–<a class="xref" href="#s15">15</a></td>
+</tr>
+</tbody>
+</table></div><div class="end" data-end="1"></div><nav class="pn" aria-label="Section navigation"><a class="pn-next" href="#s2"><span class="pn-t">2. What Changed in the 9th Edition</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s2" data-n="2"><header class="sec-h"><span class="kicker">Section 02 of 15</span><h2>What Changed in the 9th Edition</h2></header><p>The 9th edition (2024) is the first full revision in about a decade, and it is the first to carry the title <em>The CSE Manual</em>, which is the name most users already called it. If you learned CSE from the 7th or 8th edition, these are the changes that will touch your drafts.</p>
+<p class="analogy"><strong>Analogy: a software update.</strong> The core program (how you write numbers, species names, and units) is unchanged. The update patched the reference engine, added new features (AI, digital sources), and rewrote the help files with real-world examples.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What changed</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>References (Chapter 29)</td>
+<td>Major overhaul meant to make references shorter and easier to search. The manual keeps citation-sequence as its own default.</td>
+<td>Re-check every reference template; do not reuse 8th-edition habits unthinkingly.</td>
+</tr>
+<tr>
+<td>Author lists</td>
+<td>A reference lists up to 5 authors; with 6 or more, give only the first author followed by <em>et al.</em></td>
+<td>Shorten long author strings.</td>
+</tr>
+<tr>
+<td>Access dates</td>
+<td>Needed only when a web source shows no publication, copyright, or update date.</td>
+<td>Drop routine "accessed" dates.</td>
+</tr>
+<tr>
+<td>Publisher location</td>
+<td>No longer required for books and similar sources.</td>
+<td>Delete city and state from book references.</td>
+</tr>
+<tr>
+<td>URLs and DOIs</td>
+<td>A DOI written as a full URL is the preferred link for articles read online.</td>
+<td>Write <code>https://doi.org/…</code>, not a bare number.</td>
+</tr>
+<tr>
+<td>Inclusive language</td>
+<td>More guidance on capitalization of group names, pronouns, and support for multilingual authors.</td>
+<td>See Section <a class="xref" href="#s4">4</a>.</td>
+</tr>
+<tr>
+<td>Digital content</td>
+<td>Expanded guidance throughout, plus a new chapter covering topics such as journal metrics and artificial intelligence.</td>
+<td>See Section <a class="xref" href="#s13">13</a>.</td>
+</tr>
+<tr>
+<td>Tables and figures</td>
+<td>Expanded advice with many more examples.</td>
+<td>See Section <a class="xref" href="#s10">10</a>.</td>
+</tr>
+<tr>
+<td>American vs. British style</td>
+<td>Direct advice on applying either set of conventions consistently.</td>
+<td>See Section <a class="xref" href="#s4">4</a>.</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Samples now draw on real scientists, subjects, and publications instead of invented ones.</td>
+<td>Easier to model your own text on them.</td>
+</tr>
+<tr>
+<td>Online edition</td>
+<td>Redesigned for accessibility.</td>
+<td>Use the online version for searching rules.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which edition does my journal want?</strong> Many journals and library guides still show 8th-edition examples. If a journal's instructions and the 9th edition disagree, the journal wins (Section <a class="xref" href="#s1">1</a>). When no edition is stated, use the 9th.</p><div class="end" data-end="2"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s1"><span class="ar" aria-hidden="true">←</span><span class="pn-t">1. How to Use This Guide</span></a><a class="pn-next" href="#s3"><span class="pn-t">3. Anatomy of a Scientific Paper</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s3" data-n="3"><header class="sec-h"><span class="kicker">Section 03 of 15</span><h2>Anatomy of a Scientific Paper</h2></header><p>CSE treats a paper as a fixed set of parts, each with its own job. (Manual: Chapters 1 and 27.)</p>
+<p class="analogy"><strong>Analogy: an hourglass.</strong> A paper opens wide (the field and the gap in knowledge), narrows to a neck (your exact question and methods), and widens again (what the results mean for the field). The IMRaD sections follow that shape.</p>
+<h3 id="s3-front-matter">Front matter</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Specific, short, and understandable alone. Avoid abbreviations, jargon, and formulas where a plain term works. Give the organism's scientific name when the study is about one organism.</td>
+</tr>
+<tr>
+<td>Authors</td>
+<td>Use each author's preferred form, consistently across papers; give affiliations, one corresponding author, and an ORCID where the journal asks. Authorship should reflect real contribution, as set out by ICMJE-type criteria.</td>
+</tr>
+<tr>
+<td>Abstract</td>
+<td>Self-contained summary of purpose, methods, results, and conclusion. No citations, no undefined abbreviations, no information that is absent from the paper. Respect the journal's word limit (commonly 150–300 words). Structured abstracts use run-in headings.</td>
+</tr>
+<tr>
+<td>Keywords</td>
+<td>A short list (often 3–10) of terms not already in the title, ideally from a controlled vocabulary such as MeSH when the field has one.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3-body-imrad">Body: IMRaD</h3>
+<ol>
+<li><strong>Introduction:</strong> why the question matters, what is already known, and the specific aim or hypothesis.</li>
+<li><strong>Methods:</strong> enough detail for another lab to repeat the work: materials with sources, subjects or samples, procedures, and the statistical analysis. Name ethics approval and trial or data-repository registration here.</li>
+<li><strong>Results:</strong> what was found, in logical order, pointing to tables and figures. Report; do not interpret.</li>
+<li><strong>Discussion:</strong> what the results mean, how they compare with earlier work, limitations, and implications. Keep the conclusion supported by the data you actually show.</li>
+</ol>
+<p>Some journals add a separate Conclusions section or merge Results and Discussion. Follow the journal's template.</p>
+<h3 id="s3-back-matter">Back matter</h3>
+<ul>
+<li>Acknowledgments (non-author help, with permission of those named)</li>
+<li>Funding and grant numbers</li>
+<li>Conflict-of-interest and competing-interest statements</li>
+<li>Author contributions</li>
+<li>Data and code availability statements</li>
+<li>References</li>
+<li>Appendices or supplementary material, each cited in the main text</li>
+</ul>
+<h3 id="s3-headings">Headings</h3>
+<p>Use a consistent hierarchy: no more than three levels in most papers, parallel wording within a level, and no heading stacked directly under another without text between them. Number sections only if the journal does.</p>
+<h3 id="s3-copyright-and-reuse-chapter-3">Copyright and reuse (Chapter 3)</h3>
+<p>The manual's copyright chapter covers licenses, including Creative Commons, and permissions. Any figure, table, or long passage taken from another source needs written permission or a license that allows reuse, and a credit line in the caption (for example "Reproduced from…" or "Adapted from…" plus the reference number).</p><div class="end" data-end="3"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s2"><span class="ar" aria-hidden="true">←</span><span class="pn-t">2. What Changed in the 9th Edition</span></a><a class="pn-next" href="#s4"><span class="pn-t">4. Prose Style, Word Choice, and Inclusive Language</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s4" data-n="4"><header class="sec-h"><span class="kicker">Section 04 of 15</span><h2>Prose Style, Word Choice, and Inclusive Language</h2></header><p>(Manual: Chapters 7 and 8, with related guidance in Chapter 9.)</p>
+<p class="analogy"><strong>Analogy: a clean lens.</strong> Good scientific prose works like a microscope lens. The reader should see the specimen (your data), not the glass. Every needless word, stacked noun, or vague verb is a smudge.</p>
+<h3 id="s4-core-habits">Core habits</h3>
+<ul>
+<li><strong>One idea per sentence; the subject near the verb.</strong> Open with the known, close with the new.</li>
+<li><strong>Use verbs, not noun phrases.</strong> "We analyzed" beats "we performed an analysis of."</li>
+<li><strong>Avoid noun stacks.</strong> "Mouse liver cell membrane protein levels" hides its logic; "levels of membrane proteins in mouse liver cells" shows it.</li>
+<li><strong>Keep parallel structure</strong> in lists, comparisons, and headings.</li>
+<li><strong>Place modifiers next to what they modify.</strong> Check opening phrases for dangling modifiers.</li>
+<li><strong>Cut intensifiers</strong> (very, quite, rather) and hedges that add no meaning.</li>
+</ul>
+<h3 id="s4-voice-and-person">Voice and person</h3>
+<p>The 8th edition added a section on active versus passive voice, and the 9th keeps it. Active voice is the default because it names who did what. Passive voice is acceptable when the actor is unimportant or unknown, which is common in Methods ("Samples were centrifuged at 4 °C"). First person ("we") is fine unless the journal forbids it.</p>
+<h3 id="s4-tense">Tense</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Tense</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What you did and found</td>
+<td>Past</td>
+<td>"Mortality increased after day 7."</td>
+</tr>
+<tr>
+<td>Established facts and general truths</td>
+<td>Present</td>
+<td>"Seagrass stabilizes sediment."</td>
+</tr>
+<tr>
+<td>What the paper itself presents</td>
+<td>Present</td>
+<td>"Table 2 shows the totals."</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4-words-that-are-often-confused">Words that are often confused</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Rule of thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>affect / effect</td>
+<td><em>Affect</em> is usually a verb (to influence); <em>effect</em> is usually a noun (a result).</td>
+</tr>
+<tr>
+<td>significant</td>
+<td>Reserve for statistical significance, and give the test and P value. Otherwise use <em>substantial</em> or <em>notable</em>.</td>
+</tr>
+<tr>
+<td>that / which</td>
+<td><em>That</em> introduces a restrictive clause, <em>which</em> a nonrestrictive one (set off by commas).</td>
+</tr>
+<tr>
+<td>while / whereas</td>
+<td>Use <em>while</em> for time; <em>whereas</em> for contrast.</td>
+</tr>
+<tr>
+<td>since / because</td>
+<td>Use <em>because</em> for cause; <em>since</em> for time.</td>
+</tr>
+<tr>
+<td>fewer / less</td>
+<td><em>Fewer</em> for countable items; <em>less</em> for amounts.</td>
+</tr>
+<tr>
+<td>between / among</td>
+<td><em>Between</em> for two or for specific pairs; <em>among</em> for three or more in a group.</td>
+</tr>
+<tr>
+<td>data</td>
+<td>Treated as plural: "the data are."</td>
+</tr>
+<tr>
+<td>compose / comprise</td>
+<td>The parts compose the whole; the whole comprises the parts.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4-inclusive-and-precise-language-new-empha">Inclusive and precise language (new emphasis in the 9th edition)</h3>
+<ul>
+<li><strong>Describe people by what is relevant.</strong> Give age, sex, gender, race, or ethnicity only when it matters to the study, and say how it was determined.</li>
+<li><strong>Use <em>participants</em></strong> for people in studies, and avoid labels that reduce a person to a condition (write "people with diabetes," not "diabetics"). Follow the preferred terms of the community you describe.</li>
+<li><strong>Sex and gender</strong> are different variables. Do not use them interchangeably.</li>
+<li><strong>Pronouns.</strong> Use the pronouns a person uses. Singular <em>they</em> is accepted when the person's pronouns are unknown or are nonbinary.</li>
+<li><strong>Group names.</strong> The 9th edition expands advice on capitalizing racial, ethnic, and cultural group names. Check Chapter 9 and your journal, and then be consistent.</li>
+<li><strong>Avoid generic <em>man</em></strong> (write <em>humans</em>, <em>people</em>), loaded metaphors, and idioms that do not translate.</li>
+<li><strong>Multilingual authors.</strong> The manual adds support for editors working with them: plain syntax, defined terms, and attention to meaning over polish.</li>
+</ul>
+<h3 id="s4-american-versus-british-conventions">American versus British conventions</h3>
+<p>The 9th edition gives explicit advice on applying either set. The rule is to <strong>choose one and never mix them in a document</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>American</th>
+<th>British</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-or / -our</td>
+<td>color, behavior</td>
+<td>colour, behaviour</td>
+</tr>
+<tr>
+<td>-ize / -ise</td>
+<td>analyze, organize</td>
+<td>analyse, organise (many UK journals accept <em>-ize</em>)</td>
+</tr>
+<tr>
+<td>-er / -re</td>
+<td>center, liter</td>
+<td>centre, litre (the unit symbol <em>L</em> is the same)</td>
+</tr>
+<tr>
+<td>Quotation marks</td>
+<td>Double first; periods and commas inside</td>
+<td>Single first; punctuation placement varies</td>
+</tr>
+<tr>
+<td>Gray / grey</td>
+<td>gray</td>
+<td>grey</td>
+</tr>
+</tbody>
+</table></div><div class="end" data-end="4"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s3"><span class="ar" aria-hidden="true">←</span><span class="pn-t">3. Anatomy of a Scientific Paper</span></a><a class="pn-next" href="#s5"><span class="pn-t">5. Spelling, Punctuation, and Capitalization</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s5" data-n="5"><header class="sec-h"><span class="kicker">Section 05 of 15</span><h2>Spelling, Punctuation, and Capitalization</h2></header><p>(Manual: Chapters 5, 6, and 9.)</p>
+<p class="analogy"><strong>Analogy: road markings.</strong> Punctuation and hyphens are the lane lines of a sentence. Readers rarely notice them when they are right, and swerve when they are wrong.</p>
+<h3 id="s5-spelling-and-word-formation">Spelling and word formation</h3>
+<ul>
+<li>Use a single dictionary named by your publisher and follow its first-listed spelling.</li>
+<li><strong>Hyphenate a compound modifier before a noun</strong> ("dose-dependent response"), but not after ("the response was dose dependent").</li>
+<li><strong>No hyphen after an <em>-ly</em> adverb</strong> ("highly variable samples").</li>
+<li><strong>Most prefixes close up</strong>: nonsignificant, postoperative, subtherapeutic. Hyphenate before a capital, a numeral, or to avoid a doubled vowel that confuses (re-treat).</li>
+<li><strong>Plurals</strong>: Latin and Greek plurals stay in force (<em>bacterium/bacteria</em>, <em>criterion/criteria</em>, <em>phenomenon/phenomena</em>). Plurals of abbreviations take a plain <em>s</em> with no apostrophe (PCRs, SNPs).</li>
+<li><strong>Possessives</strong>: follow ordinary rules, and prefer a plain attributive noun to a possessive where it reads naturally (the <em>Drosophila</em> genome, not Drosophila's genome).</li>
+</ul>
+<h3 id="s5-punctuation">Punctuation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>CSE convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serial comma</td>
+<td>Use a comma before the final <em>and</em> or <em>or</em> in a series of three or more.</td>
+</tr>
+<tr>
+<td>Semicolon</td>
+<td>Separates items in a series when the items already contain commas.</td>
+</tr>
+<tr>
+<td>Colon</td>
+<td>Introduces a list or explanation after a complete clause. Do not put one directly after a verb or preposition.</td>
+</tr>
+<tr>
+<td>Hyphen (-)</td>
+<td>Joins words in compounds.</td>
+</tr>
+<tr>
+<td>En dash (–)</td>
+<td>Ranges (pages 12–18, 5–10 mg) and connected pairs of equal weight (host–parasite, dose–response).</td>
+</tr>
+<tr>
+<td>Em dash (—)</td>
+<td>Rare; use for a strong break in thought.</td>
+</tr>
+<tr>
+<td>Parentheses</td>
+<td>For asides and abbreviations; avoid nesting. Use brackets inside parentheses.</td>
+</tr>
+<tr>
+<td>Slash</td>
+<td>Fine in units and ratios (mg/kg); avoid <em>and/or</em> and avoid slashes between ordinary words.</td>
+</tr>
+<tr>
+<td>Quotation marks</td>
+<td>American style puts periods and commas inside; colons and semicolons outside.</td>
+</tr>
+<tr>
+<td>Ellipsis</td>
+<td>Three spaced points for omitted text inside a quotation.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s5-capitalization">Capitalization</h3>
+<ul>
+<li><strong>Titles and headings.</strong> Use sentence-style capitalization: capitalize the first word, proper nouns, and the first word after a colon. The same applies to article titles in references.</li>
+<li><strong>Proper nouns and eponyms.</strong> Capitalize the proper part only: <em>Gram stain</em> (but <em>gram-negative</em>), <em>Mendelian</em>, <em>Down syndrome</em>.</li>
+<li><strong>Common names of organisms</strong> are lowercase unless they contain a proper noun (<em>sea otter</em>, <em>Steller's sea lion</em>, <em>Asian elephant</em>). Scientific names follow their own rules (Section <a class="xref" href="#s9">9</a>).</li>
+<li><strong>Brand and trade names</strong> are capitalized; use generic names for drugs and reagents in running text, with the trade name in parentheses at first mention if needed.</li>
+<li><strong>Numbered parts of a work</strong> (Table 1, Figure 2) are capitalized when they point to a specific item; follow the journal on whether to abbreviate <em>Figure</em>.</li>
+<li><strong>Units</strong> are case-sensitive (mL, kg, Hz, K); never change their case to match a heading style.</li>
+<li><strong>Group names and terms for people.</strong> See Section <a class="xref" href="#s4">4</a> and the expanded guidance in Chapter 9.</li>
+</ul><div class="end" data-end="5"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s4"><span class="ar" aria-hidden="true">←</span><span class="pn-t">4. Prose Style, Word Choice, and Inclusive Language</span></a><a class="pn-next" href="#s6"><span class="pn-t">6. Names, Abbreviations, and Symbols</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s6" data-n="6"><header class="sec-h"><span class="kicker">Section 06 of 15</span><h2>Names, Abbreviations, and Symbols</h2></header><p>(Manual: Chapters 4, 8, and 11.)</p>
+<p class="analogy"><strong>Analogy: nicknames at a family dinner.</strong> A nickname only works once everyone knows who it belongs to. An abbreviation is the same: introduce it at the table (the first use), then use it freely, and never spring a new one on a reader who has not met it.</p>
+<h3 id="s6-personal-names">Personal names</h3>
+<ul>
+<li>Give names as the person uses them in their publications, and keep that form across papers and in the reference list.</li>
+<li>Keep diacritics and non-English characters where the system allows.</li>
+<li>In references, give the surname first and then initials with no periods or spaces (Haasnoot M).</li>
+<li><strong>Eponyms</strong> (names derived from a person) are written without the possessive: <em>Alzheimer disease</em>, <em>Parkinson disease</em>, <em>Down syndrome</em>, <em>Hodgkin lymphoma</em>. Keep the person's capital letter.</li>
+</ul>
+<h3 id="s6-abbreviations">Abbreviations</h3>
+<ol>
+<li><strong>Spell out at first use</strong>, with the abbreviation in parentheses: "polymerase chain reaction (PCR)." Do this in the abstract and again in the main text, since the abstract is read on its own.</li>
+<li><strong>Abbreviate only what recurs.</strong> If a term appears fewer than about three times, write it out each time.</li>
+<li><strong>Keep titles and headings clean.</strong> Avoid abbreviations there unless the term is universally known (DNA, HIV).</li>
+<li><strong>No periods</strong> in most abbreviations and acronyms (DNA, USA, mRNA, ATP). Exceptions are <em>et al.</em>, <em>Fig.</em> (if the journal abbreviates it), and <em>vs.</em> in some journals.</li>
+<li><strong>Do not start a sentence</strong> with an unfamiliar abbreviation; write the term out.</li>
+<li><strong>Plurals</strong> add a lowercase <em>s</em> without an apostrophe (SNPs, PCRs).</li>
+<li><strong>Latin abbreviations</strong> such as <em>e.g.</em>, <em>i.e.</em>, and <em>etc.</em> are best kept inside parentheses; in running text use <em>for example</em> and <em>that is</em>.</li>
+<li><strong>A list of abbreviations</strong> is useful in long papers and theses, but it does not replace defining them in text.</li>
+</ol>
+<h3 id="s6-symbols-and-special-characters">Symbols and special characters</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+<th>Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiplication</td>
+<td>× (multiplication sign)</td>
+<td>the letter x</td>
+</tr>
+<tr>
+<td>Minus, negative</td>
+<td>− (true minus sign)</td>
+<td>a hyphen or en dash</td>
+</tr>
+<tr>
+<td>Plus or minus</td>
+<td>±</td>
+<td>+/− typed as separate marks</td>
+</tr>
+<tr>
+<td>Degree</td>
+<td>° as in 37 °C</td>
+<td>a superscript letter o</td>
+</tr>
+<tr>
+<td>Greek letters</td>
+<td>α, β, μ as characters</td>
+<td>spelled-out <em>alpha</em> inside formulas (spell out in running prose if the journal wants it)</td>
+</tr>
+<tr>
+<td>Inequalities</td>
+<td>≤, ≥, ≠</td>
+<td>&lt;=, &gt;=, !=</td>
+</tr>
+<tr>
+<td>Approximately</td>
+<td>≈ or ~</td>
+<td>"about" in formulas</td>
+</tr>
+<tr>
+<td>Prime</td>
+<td>′ (prime)</td>
+<td>a straight apostrophe</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use a Unicode font that includes these characters, and confirm they survive conversion to PDF or XML. Characters that look alike (the letter <em>l</em>, the digit 1, the capital <em>I</em>) should be checked in tables and equations.</p><div class="end" data-end="6"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s5"><span class="ar" aria-hidden="true">←</span><span class="pn-t">5. Spelling, Punctuation, and Capitalization</span></a><a class="pn-next" href="#s7"><span class="pn-t">7. Numbers, Units, Mathematics, and Statistics</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s7" data-n="7"><header class="sec-h"><span class="kicker">Section 07 of 15</span><h2>Numbers, Units, Mathematics, and Statistics</h2></header><p>(Manual: Chapter 12.)</p>
+<p class="analogy"><strong>Analogy: a bank statement.</strong> Numbers have to be read exactly the same way by everyone, in every currency. SI units and consistent formatting are the shared currency of science.</p>
+<h3 id="s7-numerals-or-words">Numerals or words</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Convention</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number with a unit, a statistic, or a symbol</td>
+<td>Always numerals</td>
+<td>5 mg, 3 min, n = 12</td>
+</tr>
+<tr>
+<td>Numbers 10 and above in text</td>
+<td>Numerals</td>
+<td>14 mice</td>
+</tr>
+<tr>
+<td>Single-digit counts in nontechnical use</td>
+<td>Words</td>
+<td>three replicates, two groups</td>
+</tr>
+<tr>
+<td>Starting a sentence</td>
+<td>Spell out or recast</td>
+<td>"Twelve mice…" or "We used 12 mice…"</td>
+</tr>
+<tr>
+<td>Two quantities side by side</td>
+<td>Words for one, numerals for the other</td>
+<td>three 5-mL tubes</td>
+</tr>
+<tr>
+<td>Related numbers in one context, one of them 10 or more</td>
+<td>Numerals for all</td>
+<td>3 of 15 samples</td>
+</tr>
+<tr>
+<td>Tables and figures</td>
+<td>Numerals</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check the journal's rule for single digits; some publishers use numerals for all measurements and counts.</p>
+<h3 id="s7-formatting-numbers">Formatting numbers</h3>
+<ul>
+<li>Include a leading zero for values less than 1 (0.25 mg).</li>
+<li>Use a consistent thousands separator (a comma or a thin space) within a document.</li>
+<li>Give ranges with an en dash and the unit once (5–10 mg). Negative numbers in a range use "to" (−5 to −2 °C).</li>
+<li>Write percent with a numeral and no space (25%); repeat the sign on both ends of a range if the journal asks.</li>
+<li>Do not report more digits than the measurement supports.</li>
+<li>Use scientific notation as 1.2 × 10³, never 1.2E3 in prose.</li>
+</ul>
+<h3 id="s7-units">Units</h3>
+<ul>
+<li><strong>Use SI</strong> (the International System) unless the field's convention differs. The seven base units are the meter (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), and candela (cd).</li>
+<li><strong>Leave a space</strong> between the number and the unit symbol (5 mm, 37 °C). No space before %.</li>
+<li><strong>Never pluralize</strong> a unit symbol and never add a period (5 mL, not 5 mLs or 5 mL.).</li>
+<li><strong>Spell the unit out</strong> when no number accompanies it ("measured in milliliters").</li>
+<li><strong>Liter</strong> is written <em>L</em>; microliter is μL; molar may be written <em>M</em> in chemistry and biology.</li>
+<li><strong>Prefixes</strong> (k, m, μ, n, p) attach directly to the symbol; do not stack them.</li>
+<li><strong>Compound units</strong>: use one slash at most (mg/kg) or negative exponents (mg kg⁻¹) for complex ones; do not mix styles in a table.</li>
+<li><strong>Time units</strong> use the standard short forms (s, min, h, d); check the journal for week, month, and year.</li>
+</ul>
+<h3 id="s7-mathematical-expressions">Mathematical expressions</h3>
+<ul>
+<li><strong>Variables</strong> are italic; function names (sin, log, exp) and units are roman; vectors and matrices are bold.</li>
+<li><strong>Display equations</strong> sit on their own line and are numbered at the right in parentheses; refer to them as "Equation 2" or "Eq. 2".</li>
+<li>Define every symbol the first time it appears.</li>
+<li>Use a multiplication sign, not a dot or the letter x, for scientific notation.</li>
+</ul>
+<h3 id="s7-statistics">Statistics</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test statistics</td>
+<td>Italicize the letter (<em>t</em>, <em>F</em>, <em>r</em>, <em>P</em>) and give the degrees of freedom: <em>t</em>(18) = 2.31.</td>
+</tr>
+<tr>
+<td>P values</td>
+<td>Give the exact value (<em>P</em> = 0.032); use <em>P</em> &lt; 0.001 for very small values.</td>
+</tr>
+<tr>
+<td>Sample size</td>
+<td><em>n</em> for a subgroup, <em>N</em> for the total sample.</td>
+</tr>
+<tr>
+<td>Spread</td>
+<td>Say whether you mean SD or SEM, and write it in a consistent form, such as mean (SD) or mean ± SD.</td>
+</tr>
+<tr>
+<td>Confidence intervals</td>
+<td>State the level: 95% CI, 1.2–3.4.</td>
+</tr>
+<tr>
+<td>Effect sizes</td>
+<td>Report them next to P values.</td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>Name the test, the software and its version, and the threshold for significance.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid describing results as "trending toward significance"; report the number and let the reader judge.</p><div class="end" data-end="7"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s6"><span class="ar" aria-hidden="true">←</span><span class="pn-t">6. Names, Abbreviations, and Symbols</span></a><a class="pn-next" href="#s8"><span class="pn-t">8. Dates, Time, Geography, Type Styles, and Quotations</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s8" data-n="8"><header class="sec-h"><span class="kicker">Section 08 of 15</span><h2>Dates, Time, Geography, Type Styles, and Quotations</h2></header><p>(Manual: Chapters 10, 13, and 14.)</p>
+<p class="analogy"><strong>Analogy: a map legend.</strong> Italics, bold, and date formats are legend symbols. They only help if the same symbol always means the same thing.</p>
+<h3 id="s8-dates-and-times">Dates and times</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dates in text</td>
+<td>Write day, month, and year in full and keep one order throughout: 7 December 2026 or December 7, 2026.</td>
+</tr>
+<tr>
+<td>Dates in references</td>
+<td>Year, then abbreviated month, then day: 2026 Dec 7.</td>
+</tr>
+<tr>
+<td>All-numeral dates</td>
+<td>Use ISO 8601 (2026-12-07). Never write 07/12/26, which readers parse differently in different countries.</td>
+</tr>
+<tr>
+<td>Decades</td>
+<td>1990s, with no apostrophe.</td>
+</tr>
+<tr>
+<td>Clock time</td>
+<td>The 24-hour clock is preferred in scientific text (14:30), with the time zone or UTC offset when it matters.</td>
+</tr>
+<tr>
+<td>Durations</td>
+<td>Use numerals with unit symbols (3 h, 45 min).</td>
+</tr>
+<tr>
+<td>Ages of subjects</td>
+<td>"Mice aged 6 weeks" or "6-week-old mice"; do not use <em>aged</em> for older, unspecified ages.</td>
+</tr>
+<tr>
+<td>Geologic and long ages</td>
+<td>Use the field's standard symbols such as ka (thousand years), Ma (million years), and Ga (billion years), and state whether the date is <em>before present</em>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s8-geographic-designations">Geographic designations</h3>
+<ul>
+<li>Capitalize specific place names (the Gulf of Mexico, Mount Kenya). Lowercase generic terms used alone (the gulf, the mountain).</li>
+<li>Use the current official name. If a former name matters for the study, give it once in parentheses.</li>
+<li>Give coordinates with direction letters and, for field data, the datum (for example WGS84). Choose decimal degrees or degrees–minutes–seconds and keep the choice.</li>
+<li><em>United States</em> is the noun; <em>US</em> (without periods) is the adjective.</li>
+<li>Name the country along with a city or institution when it is not obvious from the affiliation.</li>
+</ul>
+<h3 id="s8-type-styles">Type styles</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Italic</em></td>
+<td>Genus and species names; gene symbols; statistical symbols and variables (<em>P</em>, <em>n</em>, <em>t</em>); a word discussed as a word; a foreign term that is not yet standard in English.</td>
+</tr>
+<tr>
+<td>Roman (plain)</td>
+<td>Most Latin phrases now common in science (in vitro, in vivo, in situ, et al.); protein names; units; function names in equations.</td>
+</tr>
+<tr>
+<td><strong>Bold</strong></td>
+<td>Vectors and matrices; run-in headings in structured abstracts; sparingly elsewhere.</td>
+</tr>
+<tr>
+<td>Underline</td>
+<td>Avoid; it reads as a hyperlink.</td>
+</tr>
+<tr>
+<td>Small capitals</td>
+<td>Avoid, except where a journal's template requires them.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s8-quotations">Quotations</h3>
+<p>Scientific writing paraphrases far more than it quotes. When you must quote:</p>
+<ul>
+<li>Run short quotations into the text in double quotation marks (American style) and give a citation right after.</li>
+<li>Set longer quotations off as an indented block with no quotation marks, again with a citation.</li>
+<li>Use square brackets for words you add and an ellipsis for words you omit. Do not change the meaning.</li>
+<li>Use <em>[sic]</em> only when it is truly needed; it can read as mockery.</li>
+<li>Permission is needed for substantial excerpts from copyrighted work (Section <a class="xref" href="#s3">3</a>).</li>
+</ul><div class="end" data-end="8"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s7"><span class="ar" aria-hidden="true">←</span><span class="pn-t">7. Numbers, Units, Mathematics, and Statistics</span></a><a class="pn-next" href="#s9"><span class="pn-t">9. Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s9" data-n="9"><header class="sec-h"><span class="kicker">Section 09 of 15</span><h2>Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</h2></header><p>(Manual: Chapters 17, 20–24.)</p>
+<p class="analogy"><strong>Analogy: license plates.</strong> A scientific name is a plate that identifies the same vehicle in every country. Local nicknames ("sea cow") are fine for conversation, but the plate (<em>Dugong dugon</em>) is what lets another researcher find the exact animal.</p>
+<h3 id="s9-organisms-chapter-22">Organisms (Chapter 22)</h3>
+<ul>
+<li><strong>Genus and species are italic.</strong> The genus is capitalized and the species epithet is lowercase: <em>Enhydra lutris</em>. Give the full name at first mention and abbreviate the genus afterward (<em>E. lutris</em>), but write the genus out at the start of a sentence and whenever two genera share an initial.</li>
+<li><strong>Subspecies</strong> add a third italic word: <em>Enhydra lutris nereis</em>.</li>
+<li><strong>Higher ranks</strong> (family, order, class, phylum) are capitalized and roman: Mustelidae, Carnivora. Their informal forms are lowercase and roman (mustelids).</li>
+<li><strong><em>sp.</em></strong> and <strong><em>spp.</em></strong> are roman (<em>Zostera</em> spp.).</li>
+<li><strong>Authorities and years</strong> follow the name and are roman (<em>Dugong dugon</em> Müller, 1776), in line with the relevant code (ICZN for animals, ICN for plants and fungi, ICNP for prokaryotes).</li>
+<li><strong>Cultivars and strains</strong> use single quotation marks or the field's strain code, in roman.</li>
+<li><strong>Viruses:</strong> follow the ICTV; species names are italic, virus names are roman (SARS-CoV-2).</li>
+</ul>
+<h3 id="s9-genes-and-proteins-chapter-21">Genes and proteins (Chapter 21)</h3>
+<p>The form of a gene symbol depends on the species. The pattern is always the same: <strong>the gene is italic; the protein is roman.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Organism</th>
+<th>Gene</th>
+<th>Protein</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human</td>
+<td><em>BRCA1</em> (all capitals)</td>
+<td>BRCA1</td>
+</tr>
+<tr>
+<td>Mouse and rat</td>
+<td><em>Brca1</em> (first letter capital)</td>
+<td>BRCA1</td>
+</tr>
+<tr>
+<td>Zebrafish</td>
+<td><em>brca1</em> (all lowercase)</td>
+<td>Brca1</td>
+</tr>
+<tr>
+<td>Yeast (<em>S. cerevisiae</em>)</td>
+<td><em>CDC28</em></td>
+<td>Cdc28p</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <em>Drosophila</em>, <em>C. elegans</em>, and other model organisms, follow the community database. Always take symbols from the official source (HGNC for human, MGI for mouse). Chromosome bands are written as in 17q21, with numbers 1–22 plus X and Y for human chromosomes.</p>
+<h3 id="s9-chemicals-and-elements-chapter-17">Chemicals and elements (Chapter 17)</h3>
+<ul>
+<li>Use systematic or accepted names, in lowercase in running text. Give a CAS number or a structure when a common name is ambiguous.</li>
+<li>Italicize stereochemical and locant prefixes (<em>cis</em>-, <em>trans</em>-, <em>N</em>-, <em>p</em>-), but not the rest of the name.</li>
+<li>Element symbols have one capital (Na, Ca); isotopes carry the mass number as a left superscript (¹⁴C).</li>
+<li>Subscript atom counts (H₂O) and superscript charges (Ca²⁺).</li>
+<li>Concentrations: mol/L or M, with a clear reference (mass per volume, or per mass).</li>
+</ul>
+<h3 id="s9-drugs-chapter-20">Drugs (Chapter 20)</h3>
+<ul>
+<li>Use the generic (nonproprietary) name in lowercase; brand names are capitalized and given once, in parentheses, if needed.</li>
+<li>State dose, route, and interval clearly: "10 mg/kg orally every 8 h".</li>
+<li>Do not use dose abbreviations that can be misread (QD, QOD); write <em>once daily</em> and <em>every other day</em>.</li>
+</ul>
+<h3 id="s9-diseases-chapter-24-and-anatomy-chapter-">Diseases (Chapter 24) and anatomy (Chapter 23)</h3>
+<ul>
+<li>Disease names are lowercase unless they contain a proper noun, and eponyms are not possessive (<em>Alzheimer disease</em>).</li>
+<li>Distinguish <strong>the pathogen from the disease</strong>: SARS-CoV-2 is the virus; coronavirus disease 2019 (COVID-19) is the illness.</li>
+<li>Use official terminologies such as ICD for disease names and standard anatomical terms for structures; use orientation words (dorsal, ventral, proximal, distal) consistently.</li>
+</ul><div class="end" data-end="9"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s8"><span class="ar" aria-hidden="true">←</span><span class="pn-t">8. Dates, Time, Geography, Type Styles, and Quotations</span></a><a class="pn-next" href="#s10"><span class="pn-t">10. Tables and Figures</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s10" data-n="10"><header class="sec-h"><span class="kicker">Section 10 of 15</span><h2>Tables and Figures</h2></header><p>The 9th edition expands its advice on tables and figures and adds many new examples. These are the working rules.</p>
+<p class="analogy"><strong>Analogy: ledger and photograph.</strong> A table is a ledger: it holds exact values for the reader to look up and compare. A figure is a photograph: it shows a pattern at a glance. Pick the one that matches the question your reader will ask, and do not print the same numbers in both.</p>
+<h3 id="s10-choosing-between-them">Choosing between them</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reader's question</th>
+<th>Best form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"What exactly was the value for group B?"</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>"Which way is the trend going?"</td>
+<td>Line or scatter figure</td>
+</tr>
+<tr>
+<td>"How do groups compare?"</td>
+<td>Bar, box, or dot plot with variation shown</td>
+</tr>
+<tr>
+<td>"Where is it?" or "What does it look like?"</td>
+<td>Map, photograph, or schematic</td>
+</tr>
+<tr>
+<td>Three numbers or fewer</td>
+<td>A sentence in the text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s10-tables">Tables</h3>
+<ul>
+<li><strong>Number tables</strong> in the order they are first cited, and cite every one in the text.</li>
+<li><strong>Title above</strong> the table, in sentence-style capitalization: "Table 1. Seagrass cover by site, 2023".</li>
+<li><strong>Make it self-contained.</strong> Define abbreviations and symbols in a note beneath the table.</li>
+<li><strong>Column heads</strong> name the variable and give the unit once, in the head, not in every cell (Mass, kg).</li>
+<li><strong>Align numbers</strong> on the decimal point and keep the same number of decimal places down a column.</li>
+<li><strong>No vertical rules</strong>, and few horizontal ones; use white space.</li>
+<li><strong>Footnotes</strong> use superscript letters or a fixed set of symbols, in order, with the explanation under the table.</li>
+<li><strong>Empty cells</strong>: use a defined symbol (— or NA) and say what it means.</li>
+<li><strong>Avoid merged cells</strong> where you can, for accessibility and for conversion between formats.</li>
+<li><strong>Do not duplicate</strong>: summarize the main finding in the text and point to the table for details.</li>
+</ul>
+<h3 id="s10-figures">Figures</h3>
+<ul>
+<li><strong>Number figures</strong> in citation order and cite each in the text.</li>
+<li><strong>Caption below</strong>: a short title in sentence style, followed by the information needed to read the figure (sample size, what error bars show, abbreviations, scale bars, statistical tests).</li>
+<li><strong>Label axes</strong> with the quantity and unit (Concentration, mg/L). Keep tick marks and number formats consistent across panels.</li>
+<li><strong>Make text legible</strong> at the final printed size, usually at least 6–8 points; check the journal's width and resolution specifications.</li>
+<li><strong>Use color for meaning, and not alone.</strong> Pick palettes that are readable to people with color-vision deficiency and in grayscale, and vary shape or line style too.</li>
+<li><strong>Panels</strong> are lettered (A, B, C) and each is explained in the caption.</li>
+<li><strong>Graphs</strong> should be vector files where possible; photographs and micrographs should meet the journal's dpi requirement and carry a scale bar.</li>
+<li><strong>Image integrity</strong>: adjust brightness and contrast uniformly across the whole image, never selectively, and disclose any processing the journal asks about.</li>
+<li><strong>Alt text</strong>: give a short text description of every figure for screen-reader users.</li>
+<li><strong>Credit and permissions</strong>: add "Reproduced from…" or "Adapted from…" with the source and license to the caption (Section <a class="xref" href="#s3">3</a>).</li>
+</ul>
+<h3 id="s10-mini-checklist-before-submission">Mini-checklist before submission</h3>
+<ol>
+<li>Is every table and figure cited, in order?</li>
+<li>Can each be read without the text?</li>
+<li>Do all units, abbreviations, and symbols have a definition?</li>
+<li>Do the numbers match the text and the abstract?</li>
+<li>Are permissions and alt text in place?</li>
+</ol><div class="end" data-end="10"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s9"><span class="ar" aria-hidden="true">←</span><span class="pn-t">9. Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span></a><a class="pn-next" href="#s11"><span class="pn-t">11. Citation Systems: Choosing One and Citing in the Text</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s11" data-n="11"><header class="sec-h"><span class="kicker">Section 11 of 15</span><h2>Citation Systems: Choosing One and Citing in the Text</h2></header><p>(Manual: Chapter 29.) CSE offers three systems for pointing from the text to the reference list. They draw on the same sources and the same reference details. What differs is the signal in the text and the order of the list.</p>
+<p class="analogy"><strong>Analogy: arriving at a party.</strong> In <em>citation–sequence</em>, each guest gets a numbered wristband in order of arrival. In <em>citation–name</em>, the guest list is first alphabetized and then numbered. In <em>name–year</em>, everyone wears a name tag instead.</p>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 404" role="img" aria-label="Flowchart: check the journal first, then choose a citation system by numbering and list order">
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="dt" x="24" y="34">Check the journal first, then choose by numbering and list order</text>
+<g class="e">
+<path d="M210 100H272" marker-end="url(#ah1)"/><path d="M130 140V170" marker-end="url(#ah1)"/><path d="M210 210H288" marker-end="url(#ah1)"/><path d="M456 210H532" marker-end="url(#ah1)"/><path d="M130 250V290" marker-end="url(#ah1)"/><path d="M372 250V290" marker-end="url(#ah1)"/>
+</g>
+<g><polygon class="bx" points="50,100 130,60 210,100 130,140"/><text class="t" x="130" y="96" text-anchor="middle">Journal names</text><text class="t" x="130" y="112" text-anchor="middle">a system?</text></g>
+<g><rect class="bx" x="272" y="72" width="200" height="56" rx="8"/><text class="t b" x="372" y="96" text-anchor="middle">Use the system it names</text><text class="q" x="372" y="112" text-anchor="middle">Journal rules override CSE</text></g>
+<g><polygon class="bx" points="50,210 130,170 210,210 130,250"/><text class="t" x="130" y="206" text-anchor="middle">Prefer numbered</text><text class="t" x="130" y="222" text-anchor="middle">citations?</text></g>
+<g><polygon class="bx" points="288,210 372,170 456,210 372,250"/><text class="t" x="372" y="206" text-anchor="middle">List in order of</text><text class="t" x="372" y="222" text-anchor="middle">first citation?</text></g>
+<a href="#s12" class="dgl"><rect class="bx main" x="532" y="174" width="200" height="72" rx="8"/><text class="t b" x="632" y="198" text-anchor="middle">Citation–sequence</text><text class="q" x="632" y="214" text-anchor="middle">Numbers by first appearance</text><text class="q" x="632" y="230" text-anchor="middle">Used by the manual itself</text></a>
+<a href="#s12" class="dgl"><rect class="bx" x="272" y="290" width="200" height="72" rx="8"/><text class="t b" x="372" y="314" text-anchor="middle">Citation–name</text><text class="q" x="372" y="330" text-anchor="middle">Alphabetical list, then</text><text class="q" x="372" y="346" text-anchor="middle">numbered; numbers in text</text></a>
+<a href="#s12" class="dgl"><rect class="bx" x="30" y="290" width="200" height="72" rx="8"/><text class="t b" x="130" y="314" text-anchor="middle">Name–year</text><text class="q" x="130" y="330" text-anchor="middle">(Smith 2021) in the text;</text><text class="q" x="130" y="346" text-anchor="middle">alphabetical list</text></a>
+<text class="q" x="241" y="92" text-anchor="middle">yes</text><text class="q" x="140" y="160">no</text><text class="q" x="249" y="202" text-anchor="middle">yes</text><text class="q" x="494" y="202" text-anchor="middle">yes</text><text class="q" x="140" y="274">no</text><text class="q" x="382" y="274">no (alphabetical)</text>
+<text class="q" x="24" y="392">Reference formats for all three are in Section 12.</text>
+</svg>
+<figcaption>Choosing a citation system: three decisions, three outcomes. Select an outcome to jump to the reference formats.<span class="swipe"> Swipe sideways to see the whole diagram.</span></figcaption></figure>
+<p>Start with the journal or instructor, because they decide. If no one does, the number of choices is small: use numbers or name tags, then pick the list order.</p>
+<h3 id="s11-the-three-systems-side-by-side">The three systems side by side</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>In the text</th>
+<th>Reference list</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Citation–sequence</td>
+<td>A number, assigned the first time a source is cited, in superscript or in parentheses or brackets. The same source keeps its number every time.</td>
+<td>Numbered in order of first citation.</td>
+<td>Compact text; common in many chemistry, physics, and medical journals. The manual itself uses this system.</td>
+</tr>
+<tr>
+<td>Citation–name</td>
+<td>A number, assigned after the list has been alphabetized by first author.</td>
+<td>Alphabetical, then numbered.</td>
+<td>Readers can look a source up alphabetically and still see compact numbers in the text.</td>
+</tr>
+<tr>
+<td>Name–year</td>
+<td>Author and year in parentheses: (Smith 2021).</td>
+<td>Alphabetical by first author, with the year right after the authors; no numbers.</td>
+<td>Readers who want to see who is cited without turning to the list; widely used in ecology and organismal biology.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s11-in-text-rules-that-save-the-most-red-ink">In-text rules that save the most red ink</h3>
+<ul>
+<li><strong>Multiple numbers</strong>: separate with commas (1,3,5) and use an en dash for three or more consecutive numbers (2–5).</li>
+<li><strong>Placement</strong>: put the citation beside the claim it supports and keep the same position relative to punctuation throughout. Follow the journal's template for superscripts versus brackets.</li>
+<li><strong>Name–year, one author</strong>: (Smith 2021). <strong>Two authors</strong>: (Smith and Jones 2021). <strong>Three or more</strong>: (Smith et al. 2021).</li>
+<li><strong>Several sources at once</strong> in name–year: order them by year and separate with semicolons: (Smith 2019; Lee 2021).</li>
+<li><strong>Same author, same year</strong>: add letters to both the in-text citation and the list entry (2021a, 2021b).</li>
+<li><strong>Direct mention</strong>: "Smith and Jones (2021) reported…" puts the year alone in parentheses.</li>
+<li><strong>Personal communications and unpublished data</strong> are usually cited in the text only, with the person's name, affiliation, and the date; check the journal.</li>
+<li><strong>Secondary sources</strong>: cite the original wherever you can. If you cannot, say that you are citing through another source.</li>
+<li><strong>Cross-check at the end</strong>: every citation in the text appears in the list, and every list entry is cited at least once. A reference manager helps, but you should confirm that its output matches the 9th-edition templates.</li>
+</ul><div class="end" data-end="11"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s10"><span class="ar" aria-hidden="true">←</span><span class="pn-t">10. Tables and Figures</span></a><a class="pn-next" href="#s12"><span class="pn-t">12. Reference List Formats with Examples</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s12" data-n="12"><header class="sec-h"><span class="kicker">Section 12 of 15</span><h2>Reference List Formats with Examples</h2></header><p>(Manual: Chapter 29, which was extensively revised for the 9th edition.) The examples below are real publications, as the manual itself now uses. Formats follow the citation-sequence system; changes for the other two systems are noted at the end.</p>
+<p class="analogy"><strong>Analogy: a shipping label.</strong> A reference is the label on a package. Each piece (who, what, where, when) must sit in a fixed spot so that a courier, in this case a reader or a database, can route it without opening the box.</p>
+<h3 id="s12-general-rules-for-every-reference">General rules for every reference</h3>
+<ul>
+<li><strong>Authors:</strong> surname first, then initials with no periods or spaces. Up to 5 authors are listed, separated by commas; with 6 or more, list only the first author followed by <em>et al.</em> Use the same name form across the list.</li>
+<li><strong>Titles:</strong> sentence-style capitalization, no quotation marks or italics.</li>
+<li><strong>Journal titles:</strong> abbreviated according to a recognized list (for example the NLM or ISSN title-word lists), with no periods.</li>
+<li><strong>Punctuation:</strong> periods separate the main elements; the date, volume, issue, and pages run together as year;volume(issue):pages.</li>
+<li><strong>Page ranges</strong> use an en dash and are given in full (1287–1290), as the journal's pagination shows.</li>
+<li><strong>DOI or URL:</strong> add a DOI as a full URL at the end, with no period after it. If the source is online only, give the URL.</li>
+<li><strong>Access dates</strong> are included only when a web source has no publication or update date.</li>
+<li><strong>Cite what you read:</strong> cite the version you consulted (online or print, preprint or final).</li>
+</ul>
+<h3 id="s12-templates-by-source-type">Templates by source type</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Format (citation-sequence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Journal article</td>
+<td>Author(s). Article title. Journal abbreviation. Year;volume(issue):pages. DOI URL</td>
+</tr>
+<tr>
+<td>Book</td>
+<td>Author(s). Title. Edition. Publisher; year.</td>
+</tr>
+<tr>
+<td>Chapter in a book</td>
+<td>Author(s). Chapter title. In: Editor(s), editors. Book title. Edition. Publisher; year. p. pages.</td>
+</tr>
+<tr>
+<td>Web page</td>
+<td>Author or organization. Page title. Site or publisher; date published or updated. URL (add an access date only if no date exists)</td>
+</tr>
+<tr>
+<td>Preprint</td>
+<td>Author(s). Title. Preprint server; date posted. DOI or URL. (Say that it is a preprint; update the entry if it is later published.)</td>
+</tr>
+<tr>
+<td>Dataset or software</td>
+<td>Creator(s). Title. Version. Repository or publisher; year. DOI or URL.</td>
+</tr>
+<tr>
+<td>Thesis</td>
+<td>Author. Title [type of degree]. Institution; year.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the exact punctuation of a less common source, such as a film, video, or social-media post, use the matching template in Chapter 29.</p>
+<h3 id="s12-worked-examples">Worked examples</h3>
+<p><strong>Journal article, 5 authors or fewer</strong></p>
+<blockquote>
+<p>Haasnoot M, Lawrence J, Magnan AK. Pathways to coastal retreat. Science. 2021;372(6548):1287–1290. https://doi.org/10.1126/science.abi6594</p>
+</blockquote>
+<p><strong>Journal article (the 1953 DNA paper)</strong></p>
+<blockquote>
+<p>Watson JD, Crick FHC. Molecular structure of nucleic acids. Nature. 1953;171(4356):737–738.</p>
+</blockquote>
+<p><strong>Book</strong></p>
+<blockquote>
+<p>Darwin C. On the origin of species by means of natural selection. John Murray; 1859.</p>
+</blockquote>
+<p><strong>Article with six or more authors</strong> (pattern)</p>
+<blockquote>
+<p>Surname AB, et al. Article title. Journal abbreviation. Year;volume(issue):pages. DOI URL</p>
+</blockquote>
+<h3 id="s12-the-same-article-in-the-three-systems">The same article in the three systems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Reference-list entry (Watson and Crick)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Citation-sequence</td>
+<td>3. Watson JD, Crick FHC. Molecular structure of nucleic acids. Nature. 1953;171(4356):737–738.</td>
+</tr>
+<tr>
+<td>Citation-name</td>
+<td>3. Watson JD, Crick FHC. Molecular structure of nucleic acids. Nature. 1953;171(4356):737–738. (the number is assigned after alphabetizing the list)</td>
+</tr>
+<tr>
+<td>Name–year</td>
+<td>Watson JD, Crick FHC. 1953. Molecular structure of nucleic acids. Nature. 171(4356):737–738.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In name–year lists, the year follows the author names, and the entries are alphabetical. Where a library guide shows a place of publication for books, it is following an earlier edition.</p><div class="end" data-end="12"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s11"><span class="ar" aria-hidden="true">←</span><span class="pn-t">11. Citation Systems: Choosing One and Citing in the Text</span></a><a class="pn-next" href="#s13"><span class="pn-t">13. Digital Sources, Preprints, AI Use, and Publication Ethics</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s13" data-n="13"><header class="sec-h"><span class="kicker">Section 13 of 15</span><h2>Digital Sources, Preprints, AI Use, and Publication Ethics</h2></header><p>The 9th edition expands its digital guidance throughout and adds a new chapter on topics such as journal metrics and artificial intelligence. The notes below are working practice that matches that direction; confirm any exact wording against the chapter and your journal's policy.</p>
+<p class="analogy"><strong>Analogy: a lab notebook.</strong> Digital sources move, change, and sometimes disappear. A good citation is like a good notebook entry: it records what you saw, in which version, and where a stranger can find it again.</p>
+<h3 id="s13-online-sources-and-links">Online sources and links</h3>
+<ul>
+<li><strong>Prefer persistent identifiers.</strong> A DOI written as a URL is more stable than a page address.</li>
+<li><strong>Cite the version you used</strong>, not the one you assume exists. Say whether it is a preprint, an accepted manuscript, or the final article.</li>
+<li><strong>Use the date of the source</strong>; add an access date only when no publication or update date exists.</li>
+<li><strong>Check links before submission</strong> and replace long tracking addresses with the clean permanent one.</li>
+<li><strong>Archive</strong> pages that matter and may change (for example a policy page) with a web-archive link, if the journal accepts it.</li>
+</ul>
+<h3 id="s13-preprints-data-and-software">Preprints, data, and software</h3>
+<ul>
+<li><strong>Preprints</strong> are labeled as preprints in the reference. If the paper was later published, cite the published version, or both when the preprint holds something the paper does not.</li>
+<li><strong>Datasets and code</strong> are first-class sources: cite the creator, title, version, repository, year, and DOI.</li>
+<li><strong>Data and code availability statements</strong> go in the back matter and point to the same persistent identifiers.</li>
+</ul>
+<h3 id="s13-artificial-intelligence-tools">Artificial intelligence tools</h3>
+<p>The publishing community's consensus (reflected in guidance from ICMJE, COPE, and many journals) is consistent enough to follow now:</p>
+<ol>
+<li><strong>Do not list an AI tool as an author.</strong> Authors take responsibility for accuracy, originality, and the claims in the paper.</li>
+<li><strong>Disclose use</strong>: name the tool, version, date, and what it was used for, in the Methods or Acknowledgments, or wherever the journal asks.</li>
+<li><strong>Verify everything it produces.</strong> AI tools can invent references, quotations, and statistics. Check every citation against the actual source.</li>
+<li><strong>Do not upload confidential material</strong> (unpublished manuscripts, patient data, peer-review content) to a public tool.</li>
+<li><strong>Images</strong>: follow the journal's rules on AI-generated or AI-altered images, which are often stricter than for text.</li>
+</ol>
+<p>How to cite AI output in a reference list is still evolving; use the chapter's template or the journal's instruction.</p>
+<h3 id="s13-journal-metrics">Journal metrics</h3>
+<p>Metrics describe journals and articles in different ways. A journal impact factor says little about the quality of one paper in that journal. Name the metric precisely (for example <em>journal impact factor</em> or <em>CiteScore</em>), give its year and source, and avoid using it as a stand-in for the quality of a person's work.</p>
+<h3 id="s13-ethics-checkpoints">Ethics checkpoints</h3>
+<ul>
+<li><strong>Authorship</strong> based on substantial contribution; contributions listed (for example with the CRediT roles) where the journal asks.</li>
+<li><strong>Competing interests and funding</strong> declared in full.</li>
+<li><strong>Ethics approvals and consent</strong> stated in Methods, with the committee and approval number for human or animal studies.</li>
+<li><strong>Registration</strong> of clinical trials and, where expected, protocols.</li>
+<li><strong>Originality</strong>: no duplicate submission, no text recycling without disclosure, and quotation marks and citations for any reused wording.</li>
+<li><strong>Image and data integrity</strong>: no selective adjustment, fabrication, or falsification, and raw data kept for inspection.</li>
+<li><strong>Accessibility</strong>: heading structure, alt text, readable tables, and sufficient color contrast.</li>
+</ul><div class="end" data-end="13"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s12"><span class="ar" aria-hidden="true">←</span><span class="pn-t">12. Reference List Formats with Examples</span></a><a class="pn-next" href="#s14"><span class="pn-t">14. Common Errors and Fixes</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s14" data-n="14"><header class="sec-h"><span class="kicker">Section 14 of 15</span><h2>Common Errors and Fixes</h2></header><p class="analogy"><strong>Analogy: pre-flight checks.</strong> Pilots do not rely on skill alone; they run through a checklist before every flight. These are the faults that editors find most often, with the fix and the section that explains it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Fix</th>
+<th>See</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abbreviation used before it is defined, or defined only once in a long paper</td>
+<td>Define at first use in the abstract and again in the main text</td>
+<td class="seecol"><a class="xref" href="#s6">6</a></td>
+</tr>
+<tr>
+<td>Abbreviation in the title that is not universal</td>
+<td>Spell it out</td>
+<td class="seecol"><a class="xref" href="#s3">3</a>, <a class="xref" href="#s6">6</a></td>
+</tr>
+<tr>
+<td>Number of 10 or more written as a word, or a measurement written as a word</td>
+<td>Numerals for measurements and for 10 and above</td>
+<td class="seecol"><a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td>Sentence begins with a numeral</td>
+<td>Spell out or recast</td>
+<td class="seecol"><a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td>No space between number and unit (5mm)</td>
+<td>5 mm; but 25% and 37 °C</td>
+<td class="seecol"><a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td>Unit symbol pluralized or followed by a period (5 mLs.)</td>
+<td>5 mL</td>
+<td class="seecol"><a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td><em>P</em> value written as "NS" or "p&lt;.05" with no statistic</td>
+<td>Report the test, df, and exact <em>P</em></td>
+<td class="seecol"><a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td>SD and SEM not distinguished</td>
+<td>State which, and what <em>n</em> is</td>
+<td class="seecol"><a class="xref" href="#s7">7</a></td>
+</tr>
+<tr>
+<td>Species name not italicized, or genus not capitalized</td>
+<td><em>Enhydra lutris</em>; abbreviate the genus after first use</td>
+<td class="seecol"><a class="xref" href="#s9">9</a></td>
+</tr>
+<tr>
+<td>Gene and protein formatted the same</td>
+<td>Gene italic; protein roman; use the species' convention</td>
+<td class="seecol"><a class="xref" href="#s9">9</a></td>
+</tr>
+<tr>
+<td>Possessive eponym (Alzheimer's disease)</td>
+<td>Alzheimer disease</td>
+<td class="seecol"><a class="xref" href="#s6">6</a>, <a class="xref" href="#s9">9</a></td>
+</tr>
+<tr>
+<td>Hyphen used for a numeric range (pages 12-18)</td>
+<td>En dash: 12–18</td>
+<td class="seecol"><a class="xref" href="#s5">5</a></td>
+</tr>
+<tr>
+<td>Missing serial comma</td>
+<td>A comma before the final <em>and</em> in a series of three or more</td>
+<td class="seecol"><a class="xref" href="#s5">5</a></td>
+</tr>
+<tr>
+<td>Compound modifier hyphenated after the noun, or <em>-ly</em> adverb hyphenated</td>
+<td>dose-dependent response (before); response was dose dependent (after); highly variable</td>
+<td class="seecol"><a class="xref" href="#s5">5</a></td>
+</tr>
+<tr>
+<td>Title-case headings and article titles</td>
+<td>Sentence-style capitalization</td>
+<td class="seecol"><a class="xref" href="#s5">5</a></td>
+</tr>
+<tr>
+<td>Mixed American and British spelling</td>
+<td>Pick one; run a spell-check set to that dialect</td>
+<td class="seecol"><a class="xref" href="#s4">4</a></td>
+</tr>
+<tr>
+<td>"Significant" used without a test</td>
+<td>Use for statistical significance only</td>
+<td class="seecol"><a class="xref" href="#s4">4</a></td>
+</tr>
+<tr>
+<td>Ambiguous date (07/12/26)</td>
+<td>ISO 8601 or day–month–year in full</td>
+<td class="seecol"><a class="xref" href="#s8">8</a></td>
+</tr>
+<tr>
+<td>Table or figure not cited, or cited out of order</td>
+<td>Number in order of first citation; cite each</td>
+<td class="seecol"><a class="xref" href="#s10">10</a></td>
+</tr>
+<tr>
+<td>Table needs the text to be understood</td>
+<td>Define all symbols and units in the table or its note</td>
+<td class="seecol"><a class="xref" href="#s10">10</a></td>
+</tr>
+<tr>
+<td>Figure relies on color alone</td>
+<td>Add shape or line style; test in grayscale</td>
+<td class="seecol"><a class="xref" href="#s10">10</a></td>
+</tr>
+<tr>
+<td>Reference list in the wrong order for the system</td>
+<td>Sequence: order cited; name: alphabetical then numbered; name–year: alphabetical</td>
+<td class="seecol"><a class="xref" href="#s11">11</a></td>
+</tr>
+<tr>
+<td>6 or more authors listed in full</td>
+<td>First author, then <em>et al.</em></td>
+<td class="seecol"><a class="xref" href="#s12">12</a></td>
+</tr>
+<tr>
+<td>Journal abbreviation with periods</td>
+<td>Abbreviate without periods</td>
+<td class="seecol"><a class="xref" href="#s12">12</a></td>
+</tr>
+<tr>
+<td>Routine "accessed" dates on dated web pages</td>
+<td>Remove; use the page's date</td>
+<td class="seecol"><a class="xref" href="#s12">12</a></td>
+</tr>
+<tr>
+<td>City of publication left in book references</td>
+<td>Remove (no longer required in the 9th edition)</td>
+<td class="seecol"><a class="xref" href="#s12">12</a></td>
+</tr>
+<tr>
+<td>AI tool listed as an author, or AI-written citations unchecked</td>
+<td>Disclose use; verify every source</td>
+<td class="seecol"><a class="xref" href="#s13">13</a></td>
+</tr>
+</tbody>
+</table></div><div class="end" data-end="14"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s13"><span class="ar" aria-hidden="true">←</span><span class="pn-t">13. Digital Sources, Preprints, AI Use, and Publication Ethics</span></a><a class="pn-next" href="#s15"><span class="pn-t">15. One-Page Checklist and Where to Look</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<section class="sec pg" id="s15" data-n="15"><header class="sec-h"><span class="kicker">Section 15 of 15</span><h2>One-Page Checklist and Where to Look</h2></header><p>Use this page as the last stop before you submit. Each pass has a section in this guide and a chapter in the manual.</p>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 324" role="img" aria-label="Flowchart: six passes, in order, before you submit a manuscript">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="dt" x="24" y="34">Work through six passes, in order, before you submit</text>
+<g class="e"><path d="M230 108H280" marker-end="url(#ah2)"/><path d="M480 108H530" marker-end="url(#ah2)"/><path d="M630 136V173H130V210" marker-end="url(#ah2)"/><path d="M230 238H280" marker-end="url(#ah2)"/><path d="M480 238H530" marker-end="url(#ah2)"/></g>
+<a href="#s1" class="dgl"><rect class="bx" x="30" y="80" width="200" height="56" rx="8"/><text class="t b" x="130" y="104" text-anchor="middle">1. Journal rules</text><text class="q" x="130" y="120" text-anchor="middle">Limits, template, system</text></a>
+<a href="#s3" class="dgl"><rect class="bx" x="280" y="80" width="200" height="56" rx="8"/><text class="t b" x="380" y="104" text-anchor="middle">2. Structure</text><text class="q" x="380" y="120" text-anchor="middle">IMRaD, abstract, headings</text></a>
+<a href="#s7" class="dgl"><rect class="bx" x="530" y="80" width="200" height="56" rx="8"/><text class="t b" x="630" y="104" text-anchor="middle">3. Language and numbers</text><text class="q" x="630" y="120" text-anchor="middle">Voice, units, statistics</text></a>
+<a href="#s9" class="dgl"><rect class="bx" x="30" y="210" width="200" height="56" rx="8"/><text class="t b" x="130" y="234" text-anchor="middle">4. Names and symbols</text><text class="q" x="130" y="250" text-anchor="middle">Abbreviations, taxa, genes</text></a>
+<a href="#s10" class="dgl"><rect class="bx" x="280" y="210" width="200" height="56" rx="8"/><text class="t b" x="380" y="234" text-anchor="middle">5. Tables and figures</text><text class="q" x="380" y="250" text-anchor="middle">Cited, numbered, readable</text></a>
+<a href="#s12" class="dgl"><rect class="bx main" x="530" y="210" width="200" height="56" rx="8"/><text class="t b" x="630" y="234" text-anchor="middle">6. References</text><text class="q" x="630" y="250" text-anchor="middle">Text and list match; submit</text></a>
+<text class="q" x="24" y="304">A failed check sends you back to that pass, not to the start.</text>
+</svg>
+<figcaption>The pre-submission workflow: six passes in order. Select a pass to jump to its section.<span class="swipe"> Swipe sideways to see the whole diagram.</span></figcaption></figure>
+<h3 id="s15-checklist">Checklist</h3>
+<ul class="checklist">
+<li><label class="chk"><input type="checkbox"><span>Journal instructions read; word limits, template, and reference system confirmed</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Title is specific and free of unnecessary abbreviations; abstract stands alone</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>IMRaD sections hold the right content; headings are parallel and sentence-style</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>One spelling dialect (American or British) throughout</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Active voice by default; tense matches what each section does</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Every abbreviation defined at first use in the abstract and in the text</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Numbers, units, and statistics follow Section <a class="xref" href="#s7">7</a>; SI units with a space before the symbol</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Species names italic; genes italic and proteins roman, per the organism's convention</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Dates in an unambiguous form; places and coordinates consistent</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Every table and figure cited, numbered, self-contained, and accessible</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>Permissions and credit lines in place for reused material</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>In-text citations and reference list match one-to-one in the chosen system</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>References use 9th-edition templates: 5 authors or fewer listed, journal titles abbreviated without periods, DOI as URL, access date only where needed</span></label></li>
+<li><label class="chk"><input type="checkbox"><span>AI use, funding, competing interests, ethics approval, and data availability disclosed</span></label></li>
+</ul>
+<h3 id="s15-where-to-look-in-the-manual">Where to look in the manual</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elements of a publication; policies; copyright</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>Alphabets, symbols, and signs</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Punctuation; spelling and word formation</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>Prose style and word choice</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Names and personal designations</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Capitalization; type styles and quotations</td>
+<td>9, 10</td>
+</tr>
+<tr>
+<td>Abbreviations</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Numbers, units, math, and statistics</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Time, dates, and age measurements; geographic designations</td>
+<td>13, 14</td>
+</tr>
+<tr>
+<td>Chemical formulas and names; drugs</td>
+<td>17, 20</td>
+</tr>
+<tr>
+<td>Genes and related molecules</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Taxonomy and nomenclature</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Anatomical and physiological description; disease names</td>
+<td>23, 24</td>
+</tr>
+<tr>
+<td>Journal style and format</td>
+<td>27</td>
+</tr>
+<tr>
+<td>References</td>
+<td>29</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s15-about-this-guide-and-its-sources">About this guide and its sources</h3>
+<p>This guide is a paraphrased working summary and not a copy of the manual, which is a copyrighted, subscription-based reference. The edition-specific changes (Sections <a class="xref" href="#s2">2</a> and 12) were checked against the CSE site and library guides listed below. The long-standing conventions in Sections <a class="xref" href="#s4">4</a>–<a class="xref" href="#s9">9</a> summarize standard CSE practice; before you rely on a fine point (the numerals-versus-words cutoff, the format of <em>P</em> values, the style of dates and times, or any single-journal quirk), confirm it in the matching chapter or in your target journal's instructions.</p>
+<ul>
+<li><a class="ext" rel="noopener" href="https://www.csemanual.org/Home.html">The CSE Manual, 9th edition: home</a></li>
+<li><a class="ext" rel="noopener" href="https://www.csemanual.org/info/9th-Ed-Whats-New.html">What's new in the 9th edition</a></li>
+<li><a class="ext" rel="noopener" href="https://www.csemanual.org/Welcome.html">Table of contents</a></li>
+<li><a class="ext" rel="noopener" href="https://www.csemanual.org/book/ed9/front/pref.html">Preface: about this edition</a></li>
+<li><a class="ext" rel="noopener" href="https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html">CSE citation quick guide</a></li>
+<li><a class="ext" rel="noopener" href="https://www.csescienceeditor.org/wp-content/uploads/2024/03/CSEv47n1.p28.pdf">Science Editor, March 2024: The CSE Manual, ninth edition</a></li>
+<li><a class="ext" rel="noopener" href="https://press.uchicago.edu/ucp/books/book/chicago/C/bo202437296.html">University of Chicago Press: The CSE Manual, ninth edition</a></li>
+<li><a class="ext" rel="noopener" href="https://library.ctstate.edu/NWC_citation/CSE9">Connecticut State library guide: CSE 9 references</a></li>
+<li><a class="ext" rel="noopener" href="https://guides.libraries.psu.edu/CSE/systems">Penn State libraries: CSE systems</a></li>
+</ul><div class="end" data-end="15"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s14"><span class="ar" aria-hidden="true">←</span><span class="pn-t">14. Common Errors and Fixes</span></a></nav></section>
+</main>
+</div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var N=15, seen={}, root=document.documentElement;root.classList.add('js');
+
+function save(){try{localStorage.setItem('cse-seen',JSON.stringify(Object.keys(seen)))}catch(e){}}
+function paint(){
+ $$('[data-n]').forEach(function(el){if(el.classList.contains('nav-item')||el.classList.contains('card-item'))el.classList.toggle('seen',!!seen[el.getAttribute('data-n')])});
+ $$('a[href^="#s"]').forEach(function(a){var m=a.getAttribute('href').match(/^#s(\d+)$/);if(m&&(a.classList.contains('xref')||a.parentNode.classList.contains('pn')||a.classList.contains('pn-prev')||a.classList.contains('pn-next')))a.classList.toggle('seen',!!seen[m[1]])});
+ $$('[data-tick]').forEach(function(b){var k=b.getAttribute('data-n')||b.getAttribute('data-tick'),on=!!seen[k];if(b.classList.contains('unf')){b.classList.toggle('on',on);b.textContent=on?'Covered. Mark as not finished':'Mark section as covered'}else{b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',(on?'Mark section '+k+' as not finished':'Mark section '+k+' as covered'))}});
+
+}
+function mark(n){}
+document.addEventListener('click',function(e){
+ var tk=e.target.closest&&e.target.closest('[data-tick]');
+ if(tk){var k=tk.getAttribute('data-tick');if(seen[k])delete seen[k];else seen[k]=1;save();paint();return}
+ var a=e.target.closest&&e.target.closest('a[href^="#s"]');
+ if(a){var m=a.getAttribute('href').match(/^#s(\d+)/);if(m)mark(m[1]);document.body.classList.remove('nav-open')}
+});
+
+// theme
+function setTheme(t){root.setAttribute('data-theme',t);$('#theme').setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode');$('#theme').setAttribute('title',t==='dark'?'Day mode':'Night mode');var mt=$('meta[name=theme-color]');if(mt)mt.setAttribute('content',t==='dark'?'#0A1A2F':'#FBF9F4');try{localStorage.setItem('cse-theme',t)}catch(e){}}
+setTheme(root.getAttribute('data-theme')||'light');
+$('#theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+// drawer
+function drawer(open){document.body.classList.toggle('nav-open',open);$('#menu').setAttribute('aria-expanded',open?'true':'false')}
+$('#menu').addEventListener('click',function(){drawer(!document.body.classList.contains('nav-open'))});
+$('#scrim').addEventListener('click',function(){drawer(false)});
+// end-of-section observer
+if('IntersectionObserver' in window){
+ var timers={};var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.getAttribute('data-end');if(e.isIntersecting){timers[k]=setTimeout(function(){mark(k)},900)}else{clearTimeout(timers[k])}})},{threshold:0});
+ $$('.end').forEach(function(el){io.observe(el)});
+}
+// paged routing: each section is its own page
+var curPage=null,pages=$$('.pg');
+function route(){
+ var h=decodeURIComponent((location.hash||'').slice(1))||'s1',el=document.getElementById(h);
+ var pg=el&&el.closest?el.closest('.pg'):null;
+ if(!pg){pg=$('#s1');el=pg}
+ var changed=pg!==curPage;
+ pages.forEach(function(p){p.classList.toggle('cur',p===pg)});
+ curPage=pg;
+ if(el===pg){if(changed)window.scrollTo({top:0,behavior:'instant'})}
+ else{el.scrollIntoView({behavior:changed?'instant':'smooth'})}
+ spy();
+}
+window.addEventListener('hashchange',route);
+// scrollspy + progress
+var secs=$$('.sec'),items=$$('.nav-item'),side=$('#side'),bar=$('#bar'),totop=$('#totop'),tick=false,cur=null;
+function spy(){
+ tick=false;
+ var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+ bar.style.width=(h>0?Math.min(100,y/h*100):0)+'%';
+ totop.classList.toggle('on',y>700);
+ var active=curPage&&curPage.classList.contains('sec')?curPage:null;
+ var n=active?active.getAttribute('data-n'):(curPage?'0':null);
+ items.forEach(function(it){it.classList.toggle('active',it.getAttribute('data-n')===n)});
+ var subs=$$('.nav-item.active .sub a');
+ if(active){
+  var hs=$$('h3',active),cid=null;
+  hs.forEach(function(x){if(x.getBoundingClientRect().top<=140)cid=x.id});
+  subs.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cid)});
+ }
+ if(n!==cur){cur=n;var ct=$('#curtxt'),ai=$('.nav-item.active .ttl');if(ct)ct.textContent=n&&ai?(n.length<2?'0'+n:n)+'  '+ai.textContent:'CSE Style Guide';var it=$('.nav-item.active');if(it&&getComputedStyle(side).position!=='static'){var r=it.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+60||r.bottom>sr.bottom-40)side.scrollTop+=r.top-sr.top-120}}
+}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+window.addEventListener('resize',spy);
+totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'instant'})});
+// swipe to close drawer
+var sx=null;side.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});side.addEventListener('touchend',function(e){if(sx!==null&&e.changedTouches[0].clientX-sx<-70)drawer(false);sx=null},{passive:true});
+// filter
+var f=$('#filter');
+f.addEventListener('input',function(){
+ var q=f.value.trim().toLowerCase(),shown=0;
+ $$('.nav-item,.card-item').forEach(function(el){var ok=!q||el.getAttribute('data-title').indexOf(q)>-1;el.style.display=ok?'':'none';if(ok&&el.classList.contains('card-item'))shown++});
+ var nn=$('#none');if(nn)nn.style.display=(q&&!shown)?'block':'none';
+});
+// keys
+document.addEventListener('keydown',function(e){
+ var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='/'){e.preventDefault();drawer(true);f.focus();return}
+ if(e.key==='Escape'){drawer(false);return}
+ if(e.key!=='j'&&e.key!=='k')return;
+ var idx=pages.indexOf(curPage),next=idx+(e.key==='j'?1:-1);
+ if(next<0||next>=pages.length)return;
+ var id=pages[next].id;if(id!=='toc')mark(pages[next].getAttribute('data-n'));
+ location.hash='#'+id;
+});
+// checklist persistence
+var boxes=$$('.chk input'),cs={};
+try{cs=JSON.parse(localStorage.getItem('cse-checks')||'{}')}catch(e){}
+boxes.forEach(function(b,i){b.checked=!!cs[i];b.addEventListener('change',function(){cs[i]=b.checked?1:0;try{localStorage.setItem('cse-checks',JSON.stringify(cs))}catch(e){}})});
+paint();route();
+})();
+</script>
+</body>
+</html>

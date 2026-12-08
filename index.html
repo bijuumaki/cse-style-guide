@@ -15,7 +15,7 @@
 <style>
 :root{--fs-xs:.8125rem;--fs-sm:.9375rem;--r-sm:8px;--r-md:12px;--r-lg:16px;--ctl:#8A8474;--on-accent:#06322F;--scrim:rgba(5,12,24,.55);--bar:60px;--bg:#FBF9F4;--surface:#FFFEFB;--text:#1E2B3A;--muted:#566677;--line:#E7E1D3;--line2:#A9A292;--accent:#0E8C85;--accent-ink:#0A6D68;--tint:#E2F2F0;--pink:#C2255C;--pinktint:#FBE6EE;--shadow:0 1px 2px rgba(30,43,58,.06),0 6px 20px rgba(30,43,58,.06)}
 [data-theme=dark]{--ctl:#6A809A;--bg:#0A1A2F;--surface:#1B3355;--text:#E6EAEE;--muted:#A7B2BC;--line:rgba(75,97,119,.6);--line2:#4B6177;--accent:#2DD4BF;--accent-ink:#52E3D0;--tint:rgba(45,212,191,.14);--pink:#F58FBA;--pinktint:rgba(245,143,186,.14);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pn .ar,.side,.totop{transition:none}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 ::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-track{background:transparent}
@@ -23,13 +23,16 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px);backgroun
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Alef',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.7;transition:background .25s,color .25s}
 a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-thickness:1.5px}
 a:hover{color:var(--accent)}
-a.seen,a.ext:visited{color:var(--pink)}
+a.ext:visited{color:var(--pink)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 .progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:transparent}
 .progress i{display:block;height:100%;width:0;background:var(--accent)}
 .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topbar .brand{font-weight:800;letter-spacing:.2px}
+.topbar h1{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+.topbar .brand{font-weight:700;letter-spacing:.2px}
+.skip{position:absolute;left:12px;top:-64px;z-index:100;padding:10px 16px;border:1px solid var(--ctl);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:700}
+.skip:focus{top:8px}
 .topbar .brand b{color:var(--accent-ink)}
 .sp{flex:1}
 .curtxt{display:none}
@@ -45,14 +48,14 @@ button{font:inherit;color:inherit}
 .filter::placeholder{color:var(--muted)}
 
 
-.navlist,.sub,.cards{list-style:none;margin:0;padding:0}
-.nav-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-md);text-decoration:none;color:var(--muted);font-weight:600;font-size:var(--fs-sm);line-height:1.3}
+.navlist,.sub{list-style:none;margin:0;padding:0}
+.nav-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-md);text-decoration:none;color:var(--muted);font-weight:700;font-size:var(--fs-sm);line-height:1.3}
 .nav-link:hover{background:var(--tint);color:var(--text)}
-.nav-link .num{font-weight:800;font-size:var(--fs-xs);min-width:22px;color:var(--accent-ink)}
+.nav-link .num{font-weight:700;font-size:var(--fs-xs);min-width:22px;color:var(--accent-ink)}
 .nav-link .ttl{flex:1}
 .nav-row{display:flex;align-items:center;gap:2px}
 .nav-row .nav-link{flex:1;min-width:0}
-.nav-item.active .nav-link,.nav-item.active .nav-link:hover{background:transparent;color:var(--pink);font-weight:800;box-shadow:none}
+.nav-item.active .nav-link,.nav-item.active .nav-link:hover{background:transparent;color:var(--pink);font-weight:700;box-shadow:none}
 .nav-item.active .nav-link .num{color:var(--pink)}
 
 .sub{display:none;margin:2px 0 8px 42px;border-left:2px solid var(--line)}
@@ -61,41 +64,24 @@ button{font:inherit;color:inherit}
 .sub a:hover,.sub a.on{color:var(--accent-ink)}
 .sub a.on{font-weight:700}
 .hint{margin-top:16px;font-size:var(--fs-xs);color:var(--muted)}
-.hint kbd{font:inherit;font-weight:800;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;background:var(--surface)}
+.hint kbd{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;background:var(--surface)}
 main{padding:0 max(clamp(18px,4vw,56px),env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom,0px)) max(clamp(18px,4vw,56px),env(safe-area-inset-left));min-width:0;overflow-wrap:break-word}
-.card{display:flex;flex-direction:column;gap:2px;height:100%;padding:16px 18px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:var(--accent)}
-.toc{position:relative;max-width:780px;padding:56px 0 44px;border-bottom:1px solid var(--line);overflow:hidden}
-.wave{position:absolute;top:-30px;right:-70px;width:min(480px,78%);height:auto;color:var(--accent);opacity:.55;pointer-events:none}
-.toc h2{position:relative;font-size:clamp(2.5rem,7vw,3.8rem);line-height:1.06;font-weight:800;letter-spacing:-.015em;margin:0 0 22px}
-.toc-list{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px 40px}
-.toc-link{display:flex;align-items:stretch;gap:16px;text-decoration:none;color:var(--text);padding:2px 0}
-.toc-bar{width:7px;flex:none;border-radius:4px;background:var(--accent);transition:transform .15s}
-.toc-num{flex:none;min-width:76px;display:flex;align-items:center;font-size:clamp(2.4rem,6vw,3rem);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.toc-txt{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
-.toc-t{font-weight:800;font-size:1.02rem;line-height:1.3}
-.toc-d{font-size:.88rem;color:var(--muted);line-height:1.45}
-.toc-item.seen .toc-bar{background:var(--pink)}
-.toc-item.seen .toc-num,.toc-item.seen .toc-t{color:var(--pink)}
-@media (hover:hover){.toc-link:hover .toc-bar{transform:scaleX(1.5)}.toc-link:hover .toc-t{color:var(--accent-ink)}.toc-item.seen .toc-link:hover .toc-t{color:var(--pink)}}
-@media (max-width:480px){.wave{width:90%;right:-90px;top:-40px}.toc-num{min-width:64px}}
-@media (forced-colors:active){.wave{display:none}.toc-bar{background:Highlight}}
-.sec{padding:48px 0 8px;border-bottom:1px solid var(--line)}
+.sec{padding:48px 0 8px}
 .sec>p,.sec>ul,.sec>ol{max-width:75ch}
 .fig{max-width:1100px}
 
-.sec h2{font-size:clamp(1.7rem,3.6vw,2.2rem);line-height:1.2;margin:8px 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line);font-weight:800;text-wrap:balance}
-.sec h3{font-size:1.3rem;text-wrap:balance;margin:32px 0 8px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px}
+.sec h2{font-size:clamp(1.7rem,3.6vw,2.2rem);line-height:1.2;margin:8px 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line);font-weight:700;text-wrap:balance}
+.sec h3{font-size:1.3rem;text-wrap:balance;margin:32px 0 8px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
 .sec h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--accent);flex:none}
 .sec p{margin:0 0 16px;text-wrap:pretty}
 .sec ul,.sec ol{padding-left:1.4em;margin:0 0 16px}
 .sec li{margin:4px 0}
-.sec li::marker{color:var(--accent-ink);font-weight:800}
+.sec li::marker{color:var(--accent-ink);font-weight:700}
 .analogy{background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:var(--r-md);padding:16px 20px;margin:16px 0 !important}
 .analogy strong:first-child{color:var(--accent-ink)}
 .table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-sm);line-height:1.5}
-th{background:var(--tint);color:var(--text);text-align:left;font-weight:800;white-space:nowrap}
+th{background:var(--tint);color:var(--text);text-align:left;font-weight:700;white-space:nowrap}
 th,td{padding:8px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 td:first-child{font-weight:700}
@@ -109,7 +95,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 .chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin-top:3px;border:2px solid var(--accent);border-radius:6px;background:var(--surface);cursor:pointer;display:grid;place-items:center}
 .chk input:checked{background:var(--accent)}
 .chk input:checked::after{content:"";width:6px;height:11px;box-sizing:border-box;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:translate(.6px,-1.25px) rotate(45deg)}
-.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2)}
+.chk input:checked+span{color:var(--muted)}
 .fig{margin:24px 0;padding:16px 16px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
 .fig{overflow-x:auto}.dg{min-width:600px}
 .swipe{display:none}
@@ -119,26 +105,23 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 .dg .ah{fill:var(--line2)}
 .dg .bx{fill:var(--surface);stroke:var(--line2);stroke-width:1.5}
 .dg .bx.main{fill:var(--tint);stroke:var(--accent);stroke-width:2.5}
-.dg .t{fill:var(--text);font-size:13px;font-weight:600}
-.dg .t.b{font-weight:800}
+.dg .t{fill:var(--text);font-size:13px;font-weight:700}
 .dg .q{fill:var(--muted);font-size:12px}
-.dg .dt{fill:var(--text);font-size:15px;font-weight:800}
+.dg .dt{fill:var(--text);font-size:15px;font-weight:700}
 .dg a{cursor:pointer}
 .dg a:hover .bx{stroke:var(--accent);stroke-width:2.5}
 .dg a:hover .t{fill:var(--accent-ink)}
 .pn{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 32px;margin:40px 0;padding-top:20px;border-top:1px solid var(--line)}
 .pn a{display:inline-flex;align-items:baseline;gap:8px;max-width:48%;color:var(--accent-ink);font-weight:700;text-decoration:none;line-height:1.4}
 .pn a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.pn .ar{font-weight:800;flex:none;transition:transform .15s}
+.pn .ar{font-weight:700;flex:none;transition:transform .15s}
 .pn-prev:hover .ar{transform:translateX(-3px)}.pn-next:hover .ar{transform:translateX(3px)}
 .pn-next{margin-left:auto;text-align:right}
-.pn a.seen,.pn a.seen:hover{color:var(--pink)}
 .end{height:1px}
 html.js .pg{display:none}html.js .pg.cur{display:block}
-.sec{border-bottom:0}.toc{border-bottom:0}
 .sec a.ext{overflow-wrap:anywhere}
 
-.totop{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.totop{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 .totop.on{opacity:1;pointer-events:auto}
 .scrim{display:none}
 @media (min-width:921px) and (max-width:1100px){.layout{grid-template-columns:250px minmax(0,1fr)}.side{padding-left:14px;padding-right:12px}}
@@ -146,7 +129,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
  #menu{display:inline-flex}
  .layout{display:block}
  .sp{display:none}
- .topbar .brand{display:none}
+ .topbar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .curtxt{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:.92rem;color:var(--muted)}
  .side{position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(340px,88vw);height:auto;background:var(--bg);transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility 0s .25s;padding:max(20px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left));box-shadow:var(--shadow)}
  body.nav-open{overflow:hidden}
@@ -155,7 +138,6 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
  .pn{flex-direction:column;align-items:stretch}
  .pn a{max-width:100%}
  .pn-next{margin-left:0;text-align:left}
- .cover{padding-top:36px}
 }
 @media (max-width:700px){
  .swipe{display:inline}
@@ -163,16 +145,13 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
  .sec h3{font-size:1.2rem}
  th,td{padding:8px 12px}
 
- .cta .btn{flex:1 1 auto;text-align:center}
 }
 @media (max-width:480px){body{font-size:16px}.ibtn{padding:0 12px}}
-@media (max-height:520px) and (orientation:landscape){:root{--bar:48px}.ibtn{height:36px}.cover{padding-top:24px}}
+@media (max-height:520px) and (orientation:landscape){:root{--bar:48px}.ibtn{height:36px}}
 @media (pointer:coarse){
- .tick-gap{width:44px}
  .nav-link{padding:12px 10px}
- .sub a{padding:10px 12px}
- .tick{width:44px;height:44px}
- .ibtn,.btn,.unf{min-height:44px}
+ .sub a{min-height:44px;display:flex;align-items:center;padding:0 12px}
+ .ibtn{min-height:44px}
  #theme{width:44px;min-width:44px}
  .nav-link{min-height:44px}
  .pn a{min-height:44px;align-items:center}
@@ -181,29 +160,27 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
  .nav-row{gap:0}
 }
 @media (hover:none){
- .card:hover{transform:none;border-color:var(--line)}
  .nav-link:hover{background:transparent;color:var(--muted)}
- .chk:hover,.btn:hover,.unf:hover{background:transparent}
+ .chk:hover{background:transparent}
 }
 @media (forced-colors:active){
  .progress i{background:Highlight}
- .tick::before{border:2px solid ButtonText}
- .nav-item.seen .tick::before{background:Highlight;border-color:Highlight}
- .card,.table-wrap,.fig,.pn a,blockquote,.analogy{border:1px solid CanvasText;box-shadow:none}
- a{color:LinkText}a.seen,a.ext:visited{color:VisitedText}
+ .table-wrap,.fig,.pn a,blockquote,.analogy{border:1px solid CanvasText;box-shadow:none}
+ a{color:LinkText}a.ext:visited{color:VisitedText}
  .chk input{border-color:ButtonText}.chk input:checked{background:Highlight}
  .dg .bx,.dg .e{stroke:CanvasText}.dg .t,.dg .q,.dg .dt{fill:CanvasText}
  .nav-item.active .nav-link{outline:2px solid Highlight;color:LinkText}
 }
-@media print{html.js .pg{display:block!important}.topbar,.side,.progress,.totop,.pn,.cta{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media print{html.js .pg{display:block!important}.topbar,.side,.progress,.totop,.pn{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 <header class="topbar">
  <button class="ibtn" id="menu" aria-label="Open contents" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Contents</button>
  <span class="curtxt" id="curtxt" aria-live="polite">CSE Style Guide</span>
- <a class="brand" href="#s1" style="text-decoration:none;color:inherit">CSE <b>Style Guide</b></a>
+ <h1><a class="brand" href="#s1" style="text-decoration:none;color:inherit">CSE <b>Style Guide</b></a></h1>
  <span class="sp"></span>
  <button class="ibtn" id="theme" aria-label="Switch between day and night mode"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
@@ -275,7 +252,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 </tr>
 </tbody>
 </table></div>
-<div class="end" data-end="1"></div><nav class="pn" aria-label="Section navigation"><a class="pn-next" href="#s2"><span class="pn-t">2. What Changed in the 9th Edition</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<nav class="pn" aria-label="Section navigation"><a class="pn-next" href="#s2"><span class="pn-t">2. What Changed in the 9th Edition</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s2" data-n="2"><header class="sec-h"><h2>What Changed in the 9th Edition</h2></header><p>The 9th edition (2024) is the first full revision in about a decade, and it is the first to carry the title <em>The CSE Manual</em>, which is the name most users already called it. If you learned CSE from the 7th or 8th edition, these are the changes that will touch your drafts.</p>
 <p class="analogy"><strong>Analogy: a software update.</strong> The core program (how you write numbers, species names, and units) is unchanged. The update patched the reference engine, added new features (AI, digital sources), and rewrote the help files with real-world examples.</p>
 <div class="table-wrap"><table>
@@ -344,7 +321,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Which edition does my journal want?</strong> Many journals and library guides still show 8th-edition examples. If a journal's instructions and the 9th edition disagree, the journal wins (Section <a class="xref" href="#s1">1</a>). When no edition is stated, use the 9th.</p><div class="end" data-end="2"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s1"><span class="ar" aria-hidden="true">←</span><span class="pn-t">1. How to Use This Guide</span></a><a class="pn-next" href="#s3"><span class="pn-t">3. Anatomy of a Scientific Paper</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<p><strong>Which edition does my journal want?</strong> Many journals and library guides still show 8th-edition examples. If a journal's instructions and the 9th edition disagree, the journal wins (Section <a class="xref" href="#s1">1</a>). When no edition is stated, use the 9th.</p><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s1"><span class="ar" aria-hidden="true">←</span><span class="pn-t">1. How to Use This Guide</span></a><a class="pn-next" href="#s3"><span class="pn-t">3. Anatomy of a Scientific Paper</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s3" data-n="3"><header class="sec-h"><h2>Anatomy of a Scientific Paper</h2></header><p>CSE treats a paper as a fixed set of parts, each with its own job. (Manual: Chapters 1 and 27.)</p>
 <p class="analogy"><strong>Analogy: an hourglass.</strong> A paper opens wide (the field and the gap in knowledge), narrows to a neck (your exact question and methods), and widens again (what the results mean for the field). The IMRaD sections follow that shape.</p>
 <h3 id="s3-front-matter">Front matter</h3>
@@ -395,7 +372,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <h3 id="s3-headings">Headings</h3>
 <p>Use a consistent hierarchy: no more than three levels in most papers, parallel wording within a level, and no heading stacked directly under another without text between them. Number sections only if the journal does.</p>
 <h3 id="s3-copyright-and-reuse-chapter-3">Copyright and reuse (Chapter 3)</h3>
-<p>The manual's copyright chapter covers licenses, including Creative Commons, and permissions. Any figure, table, or long passage taken from another source needs written permission or a license that allows reuse, and a credit line in the caption (for example "Reproduced from…" or "Adapted from…" plus the reference number).</p><div class="end" data-end="3"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s2"><span class="ar" aria-hidden="true">←</span><span class="pn-t">2. What Changed in the 9th Edition</span></a><a class="pn-next" href="#s4"><span class="pn-t">4. Prose Style, Word Choice, and Inclusive Language</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<p>The manual's copyright chapter covers licenses, including Creative Commons, and permissions. Any figure, table, or long passage taken from another source needs written permission or a license that allows reuse, and a credit line in the caption (for example "Reproduced from…" or "Adapted from…" plus the reference number).</p><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s2"><span class="ar" aria-hidden="true">←</span><span class="pn-t">2. What Changed in the 9th Edition</span></a><a class="pn-next" href="#s4"><span class="pn-t">4. Prose Style, Word Choice, and Inclusive Language</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s4" data-n="4"><header class="sec-h"><h2>Prose Style, Word Choice, and Inclusive Language</h2></header><p>(Manual: Chapters 7 and 8, with related guidance in Chapter 9.)</p>
 <p class="analogy"><strong>Analogy: a clean lens.</strong> Good scientific prose works like a microscope lens. The reader should see the specimen (your data), not the glass. Every needless word, stacked noun, or vague verb is a smudge.</p>
 <h3 id="s4-core-habits">Core habits</h3>
@@ -530,7 +507,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <td>grey</td>
 </tr>
 </tbody>
-</table></div><div class="end" data-end="4"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s3"><span class="ar" aria-hidden="true">←</span><span class="pn-t">3. Anatomy of a Scientific Paper</span></a><a class="pn-next" href="#s5"><span class="pn-t">5. Spelling, Punctuation, and Capitalization</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</table></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s3"><span class="ar" aria-hidden="true">←</span><span class="pn-t">3. Anatomy of a Scientific Paper</span></a><a class="pn-next" href="#s5"><span class="pn-t">5. Spelling, Punctuation, and Capitalization</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s5" data-n="5"><header class="sec-h"><h2>Spelling, Punctuation, and Capitalization</h2></header><p>(Manual: Chapters 5, 6, and 9.)</p>
 <p class="analogy"><strong>Analogy: road markings.</strong> Punctuation and hyphens are the lane lines of a sentence. Readers rarely notice them when they are right, and swerve when they are wrong.</p>
 <h3 id="s5-spelling-and-word-formation">Spelling and word formation</h3>
@@ -602,7 +579,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li><strong>Numbered parts of a work</strong> (Table 1, Figure 2) are capitalized when they point to a specific item; follow the journal on whether to abbreviate <em>Figure</em>.</li>
 <li><strong>Units</strong> are case-sensitive (mL, kg, Hz, K); never change their case to match a heading style.</li>
 <li><strong>Group names and terms for people.</strong> See Section <a class="xref" href="#s4">4</a> and the expanded guidance in Chapter 9.</li>
-</ul><div class="end" data-end="5"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s4"><span class="ar" aria-hidden="true">←</span><span class="pn-t">4. Prose Style, Word Choice, and Inclusive Language</span></a><a class="pn-next" href="#s6"><span class="pn-t">6. Names, Abbreviations, and Symbols</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</ul><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s4"><span class="ar" aria-hidden="true">←</span><span class="pn-t">4. Prose Style, Word Choice, and Inclusive Language</span></a><a class="pn-next" href="#s6"><span class="pn-t">6. Names, Abbreviations, and Symbols</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s6" data-n="6"><header class="sec-h"><h2>Names, Abbreviations, and Symbols</h2></header><p>(Manual: Chapters 4, 8, and 11.)</p>
 <p class="analogy"><strong>Analogy: nicknames at a family dinner.</strong> A nickname only works once everyone knows who it belongs to. An abbreviation is the same: introduce it at the table (the first use), then use it freely, and never spring a new one on a reader who has not met it.</p>
 <h3 id="s6-personal-names">Personal names</h3>
@@ -675,7 +652,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 </tr>
 </tbody>
 </table></div>
-<p>Use a Unicode font that includes these characters, and confirm they survive conversion to PDF or XML. Characters that look alike (the letter <em>l</em>, the digit 1, the capital <em>I</em>) should be checked in tables and equations.</p><div class="end" data-end="6"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s5"><span class="ar" aria-hidden="true">←</span><span class="pn-t">5. Spelling, Punctuation, and Capitalization</span></a><a class="pn-next" href="#s7"><span class="pn-t">7. Numbers, Units, Mathematics, and Statistics</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<p>Use a Unicode font that includes these characters, and confirm they survive conversion to PDF or XML. Characters that look alike (the letter <em>l</em>, the digit 1, the capital <em>I</em>) should be checked in tables and equations.</p><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s5"><span class="ar" aria-hidden="true">←</span><span class="pn-t">5. Spelling, Punctuation, and Capitalization</span></a><a class="pn-next" href="#s7"><span class="pn-t">7. Numbers, Units, Mathematics, and Statistics</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s7" data-n="7"><header class="sec-h"><h2>Numbers, Units, Mathematics, and Statistics</h2></header><p>(Manual: Chapter 12.)</p>
 <p class="analogy"><strong>Analogy: a bank statement.</strong> Numbers have to be read exactly the same way by everyone, in every currency. SI units and consistent formatting are the shared currency of science.</p>
 <h3 id="s7-numerals-or-words">Numerals or words</h3>
@@ -792,7 +769,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 </tr>
 </tbody>
 </table></div>
-<p>Avoid describing results as "trending toward significance"; report the number and let the reader judge.</p><div class="end" data-end="7"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s6"><span class="ar" aria-hidden="true">←</span><span class="pn-t">6. Names, Abbreviations, and Symbols</span></a><a class="pn-next" href="#s8"><span class="pn-t">8. Dates, Time, Geography, Type Styles, and Quotations</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<p>Avoid describing results as "trending toward significance"; report the number and let the reader judge.</p><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s6"><span class="ar" aria-hidden="true">←</span><span class="pn-t">6. Names, Abbreviations, and Symbols</span></a><a class="pn-next" href="#s8"><span class="pn-t">8. Dates, Time, Geography, Type Styles, and Quotations</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s8" data-n="8"><header class="sec-h"><h2>Dates, Time, Geography, Type Styles, and Quotations</h2></header><p>(Manual: Chapters 10, 13, and 14.)</p>
 <p class="analogy"><strong>Analogy: a map legend.</strong> Italics, bold, and date formats are legend symbols. They only help if the same symbol always means the same thing.</p>
 <h3 id="s8-dates-and-times">Dates and times</h3>
@@ -885,7 +862,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li>Use square brackets for words you add and an ellipsis for words you omit. Do not change the meaning.</li>
 <li>Use <em>[sic]</em> only when it is truly needed; it can read as mockery.</li>
 <li>Permission is needed for substantial excerpts from copyrighted work (Section <a class="xref" href="#s3">3</a>).</li>
-</ul><div class="end" data-end="8"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s7"><span class="ar" aria-hidden="true">←</span><span class="pn-t">7. Numbers, Units, Mathematics, and Statistics</span></a><a class="pn-next" href="#s9"><span class="pn-t">9. Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</ul><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s7"><span class="ar" aria-hidden="true">←</span><span class="pn-t">7. Numbers, Units, Mathematics, and Statistics</span></a><a class="pn-next" href="#s9"><span class="pn-t">9. Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s9" data-n="9"><header class="sec-h"><h2>Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</h2></header><p>(Manual: Chapters 17, 20–24.)</p>
 <p class="analogy"><strong>Analogy: license plates.</strong> A scientific name is a plate that identifies the same vehicle in every country. Local nicknames ("sea cow") are fine for conversation, but the plate (<em>Dugong dugon</em>) is what lets another researcher find the exact animal.</p>
 <h3 id="s9-organisms-chapter-22">Organisms (Chapter 22)</h3>
@@ -951,7 +928,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li>Disease names are lowercase unless they contain a proper noun, and eponyms are not possessive (<em>Alzheimer disease</em>).</li>
 <li>Distinguish <strong>the pathogen from the disease</strong>: SARS-CoV-2 is the virus; coronavirus disease 2019 (COVID-19) is the illness.</li>
 <li>Use official terminologies such as ICD for disease names and standard anatomical terms for structures; use orientation words (dorsal, ventral, proximal, distal) consistently.</li>
-</ul><div class="end" data-end="9"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s8"><span class="ar" aria-hidden="true">←</span><span class="pn-t">8. Dates, Time, Geography, Type Styles, and Quotations</span></a><a class="pn-next" href="#s10"><span class="pn-t">10. Tables and Figures</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</ul><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s8"><span class="ar" aria-hidden="true">←</span><span class="pn-t">8. Dates, Time, Geography, Type Styles, and Quotations</span></a><a class="pn-next" href="#s10"><span class="pn-t">10. Tables and Figures</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s10" data-n="10"><header class="sec-h"><h2>Tables and Figures</h2></header><p>The 9th edition expands its advice on tables and figures and adds many new examples. These are the working rules.</p>
 <p class="analogy"><strong>Analogy: ledger and photograph.</strong> A table is a ledger: it holds exact values for the reader to look up and compare. A figure is a photograph: it shows a pattern at a glance. Pick the one that matches the question your reader will ask, and do not print the same numbers in both.</p>
 <h3 id="s10-choosing-between-them">Choosing between them</h3>
@@ -1018,7 +995,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li>Do all units, abbreviations, and symbols have a definition?</li>
 <li>Do the numbers match the text and the abstract?</li>
 <li>Are permissions and alt text in place?</li>
-</ol><div class="end" data-end="10"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s9"><span class="ar" aria-hidden="true">←</span><span class="pn-t">9. Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span></a><a class="pn-next" href="#s11"><span class="pn-t">11. Citation Systems: Choosing One and Citing in the Text</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</ol><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s9"><span class="ar" aria-hidden="true">←</span><span class="pn-t">9. Scientific Nomenclature: Organisms, Genes, Chemicals, Drugs, and Diseases</span></a><a class="pn-next" href="#s11"><span class="pn-t">11. Citation Systems: Choosing One and Citing in the Text</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s11" data-n="11"><header class="sec-h"><h2>Citation Systems: Choosing One and Citing in the Text</h2></header><p>(Manual: Chapter 29.) CSE offers three systems for pointing from the text to the reference list. They draw on the same sources and the same reference details. What differs is the signal in the text and the order of the list.</p>
 <p class="analogy"><strong>Analogy: arriving at a party.</strong> In <em>citation–sequence</em>, each guest gets a numbered wristband in order of arrival. In <em>citation–name</em>, the guest list is first alphabetized and then numbered. In <em>name–year</em>, everyone wears a name tag instead.</p>
 <figure class="fig"><svg class="dg" viewBox="0 0 760 404" role="img" aria-label="Flowchart: check the journal first, then choose a citation system by numbering and list order">
@@ -1081,7 +1058,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li><strong>Personal communications and unpublished data</strong> are usually cited in the text only, with the person's name, affiliation, and the date; check the journal.</li>
 <li><strong>Secondary sources</strong>: cite the original wherever you can. If you cannot, say that you are citing through another source.</li>
 <li><strong>Cross-check at the end</strong>: every citation in the text appears in the list, and every list entry is cited at least once. A reference manager helps, but you should confirm that its output matches the 9th-edition templates.</li>
-</ul><div class="end" data-end="11"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s10"><span class="ar" aria-hidden="true">←</span><span class="pn-t">10. Tables and Figures</span></a><a class="pn-next" href="#s12"><span class="pn-t">12. Reference List Formats with Examples</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</ul><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s10"><span class="ar" aria-hidden="true">←</span><span class="pn-t">10. Tables and Figures</span></a><a class="pn-next" href="#s12"><span class="pn-t">12. Reference List Formats with Examples</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s12" data-n="12"><header class="sec-h"><h2>Reference List Formats with Examples</h2></header><p>(Manual: Chapter 29, which was extensively revised for the 9th edition.) The examples below are real publications, as the manual itself now uses. Formats follow the citation-sequence system; changes for the other two systems are noted at the end.</p>
 
 <p class="analogy"><strong>Analogy: a shipping label.</strong> A reference is the label on a package. Each piece (who, what, where, when) must sit in a fixed spot so that a courier, in this case a reader or a database, can route it without opening the box.</p>
@@ -1176,7 +1153,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 </tr>
 </tbody>
 </table></div>
-<p>In name–year lists, the year follows the author names, and the entries are alphabetical. Where a library guide shows a place of publication for books, it is following an earlier edition.</p><div class="end" data-end="12"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s11"><span class="ar" aria-hidden="true">←</span><span class="pn-t">11. Citation Systems: Choosing One and Citing in the Text</span></a><a class="pn-next" href="#s13"><span class="pn-t">13. Digital Sources, Preprints, AI Use, and Publication Ethics</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+<p>In name–year lists, the year follows the author names, and the entries are alphabetical. Where a library guide shows a place of publication for books, it is following an earlier edition.</p><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s11"><span class="ar" aria-hidden="true">←</span><span class="pn-t">11. Citation Systems: Choosing One and Citing in the Text</span></a><a class="pn-next" href="#s13"><span class="pn-t">13. Digital Sources, Preprints, AI Use, and Publication Ethics</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s13" data-n="13"><header class="sec-h"><h2>Digital Sources, Preprints, AI Use, and Publication Ethics</h2></header><p>The 9th edition expands its digital guidance throughout and adds a new chapter on topics such as journal metrics and artificial intelligence. The notes below are working practice that matches that direction; confirm any exact wording against the chapter and your journal's policy.</p>
 <p class="analogy"><strong>Analogy: a lab notebook.</strong> Digital sources move, change, and sometimes disappear. A good citation is like a good notebook entry: it records what you saw, in which version, and where a stranger can find it again.</p>
 <h3 id="s13-online-sources-and-links">Online sources and links</h3>
@@ -1214,7 +1191,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li><strong>Originality</strong>: no duplicate submission, no text recycling without disclosure, and quotation marks and citations for any reused wording.</li>
 <li><strong>Image and data integrity</strong>: no selective adjustment, fabrication, or falsification, and raw data kept for inspection.</li>
 <li><strong>Accessibility</strong>: heading structure, alt text, readable tables, and sufficient color contrast.</li>
-</ul><div class="end" data-end="13"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s12"><span class="ar" aria-hidden="true">←</span><span class="pn-t">12. Reference List Formats with Examples</span></a><a class="pn-next" href="#s14"><span class="pn-t">14. Common Errors and Fixes</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</ul><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s12"><span class="ar" aria-hidden="true">←</span><span class="pn-t">12. Reference List Formats with Examples</span></a><a class="pn-next" href="#s14"><span class="pn-t">14. Common Errors and Fixes</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s14" data-n="14"><header class="sec-h"><h2>Common Errors and Fixes</h2></header><p class="analogy"><strong>Analogy: pre-flight checks.</strong> Pilots do not rely on skill alone; they run through a checklist before every flight. These are the faults that editors find most often, with the fix and the section that explains it.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -1361,7 +1338,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <td class="seecol"><a class="xref" href="#s13">13</a></td>
 </tr>
 </tbody>
-</table></div><div class="end" data-end="14"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s13"><span class="ar" aria-hidden="true">←</span><span class="pn-t">13. Digital Sources, Preprints, AI Use, and Publication Ethics</span></a><a class="pn-next" href="#s15"><span class="pn-t">15. One-Page Checklist and Where to Look</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
+</table></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s13"><span class="ar" aria-hidden="true">←</span><span class="pn-t">13. Digital Sources, Preprints, AI Use, and Publication Ethics</span></a><a class="pn-next" href="#s15"><span class="pn-t">15. One-Page Checklist and Where to Look</span><span class="ar" aria-hidden="true">→</span></a></nav></section>
 <section class="sec pg" id="s15" data-n="15"><header class="sec-h"><h2>One-Page Checklist and Where to Look</h2></header><p>Use this page as the last stop before you submit. Each pass has a section in this guide and a chapter in the manual.</p>
 <figure class="fig"><svg class="dg" viewBox="0 0 760 324" role="img" aria-label="Flowchart: six passes, in order, before you submit a manuscript">
 <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -1476,28 +1453,24 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li><a class="ext" rel="noopener" href="https://press.uchicago.edu/ucp/books/book/chicago/C/bo202437296.html">University of Chicago Press: The CSE Manual, ninth edition</a></li>
 <li><a class="ext" rel="noopener" href="https://library.ctstate.edu/NWC_citation/CSE9">Connecticut State library guide: CSE 9 references</a></li>
 <li><a class="ext" rel="noopener" href="https://guides.libraries.psu.edu/CSE/systems">Penn State libraries: CSE systems</a></li>
-</ul><div class="end" data-end="15"></div><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s14"><span class="ar" aria-hidden="true">←</span><span class="pn-t">14. Common Errors and Fixes</span></a></nav></section>
+</ul><nav class="pn" aria-label="Section navigation"><a class="pn-prev" href="#s14"><span class="ar" aria-hidden="true">←</span><span class="pn-t">14. Common Errors and Fixes</span></a></nav></section>
 </main>
 </div>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var N=15, seen={}, root=document.documentElement;root.classList.add('js');
+var root=document.documentElement;root.classList.add('js');
+var calm=matchMedia('(prefers-reduced-motion: reduce)');
 
-function save(){try{localStorage.setItem('cse-seen',JSON.stringify(Object.keys(seen)))}catch(e){}}
-function paint(){
- $$('[data-n]').forEach(function(el){if(el.classList.contains('nav-item')||el.classList.contains('card-item'))el.classList.toggle('seen',!!seen[el.getAttribute('data-n')])});
- $$('a[href^="#s"]').forEach(function(a){var m=a.getAttribute('href').match(/^#s(\d+)$/);if(m&&(a.classList.contains('xref')||a.parentNode.classList.contains('pn')||a.classList.contains('pn-prev')||a.classList.contains('pn-next')))a.classList.toggle('seen',!!seen[m[1]])});
- $$('[data-tick]').forEach(function(b){var k=b.getAttribute('data-n')||b.getAttribute('data-tick'),on=!!seen[k];if(b.classList.contains('unf')){b.classList.toggle('on',on);b.textContent=on?'Covered. Mark as not finished':'Mark section as covered'}else{b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',(on?'Mark section '+k+' as not finished':'Mark section '+k+' as covered'))}});
-
-}
-function mark(n){}
 document.addEventListener('click',function(e){
- var tk=e.target.closest&&e.target.closest('[data-tick]');
- if(tk){var k=tk.getAttribute('data-tick');if(seen[k])delete seen[k];else seen[k]=1;save();paint();return}
- var a=e.target.closest&&e.target.closest('a[href^="#s"]');
- if(a){var m=a.getAttribute('href').match(/^#s(\d+)/);if(m)mark(m[1]);document.body.classList.remove('nav-open')}
+ if(e.target.closest&&e.target.closest('a[href^="#s"]'))document.body.classList.remove('nav-open');
+});
+// skip link: hash routing owns the URL, so move focus instead of changing it
+$('.skip').addEventListener('click',function(e){
+ e.preventDefault();
+ var h=curPage&&curPage.querySelector('h2');
+ if(h){h.setAttribute('tabindex','-1');h.focus()}
 });
 
 // theme
@@ -1508,11 +1481,6 @@ $('#theme').addEventListener('click',function(){setTheme(root.getAttribute('data
 function drawer(open){document.body.classList.toggle('nav-open',open);$('#menu').setAttribute('aria-expanded',open?'true':'false')}
 $('#menu').addEventListener('click',function(){drawer(!document.body.classList.contains('nav-open'))});
 $('#scrim').addEventListener('click',function(){drawer(false)});
-// end-of-section observer
-if('IntersectionObserver' in window){
- var timers={};var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.getAttribute('data-end');if(e.isIntersecting){timers[k]=setTimeout(function(){mark(k)},900)}else{clearTimeout(timers[k])}})},{threshold:0});
- $$('.end').forEach(function(el){io.observe(el)});
-}
 // paged routing: each section is its own page
 var curPage=null,pages=$$('.pg');
 function route(){
@@ -1523,12 +1491,12 @@ function route(){
  pages.forEach(function(p){p.classList.toggle('cur',p===pg)});
  curPage=pg;
  if(el===pg){if(changed)window.scrollTo({top:0,behavior:'instant'})}
- else{el.scrollIntoView({behavior:changed?'instant':'smooth'})}
+ else{el.scrollIntoView({behavior:changed||calm.matches?'instant':'smooth'})}
  spy();
 }
 window.addEventListener('hashchange',route);
 // scrollspy + progress
-var secs=$$('.sec'),items=$$('.nav-item'),side=$('#side'),bar=$('#bar'),totop=$('#totop'),tick=false,cur=null;
+var items=$$('.nav-item'),side=$('#side'),bar=$('#bar'),totop=$('#totop'),tick=false,cur=null;
 function spy(){
  tick=false;
  var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
@@ -1553,9 +1521,8 @@ var sx=null;side.addEventListener('touchstart',function(e){sx=e.touches[0].clien
 // filter
 var f=$('#filter');
 f.addEventListener('input',function(){
- var q=f.value.trim().toLowerCase(),shown=0;
- $$('.nav-item,.card-item').forEach(function(el){var ok=!q||el.getAttribute('data-title').indexOf(q)>-1;el.style.display=ok?'':'none';if(ok&&el.classList.contains('card-item'))shown++});
- var nn=$('#none');if(nn)nn.style.display=(q&&!shown)?'block':'none';
+ var q=f.value.trim().toLowerCase();
+ items.forEach(function(el){el.style.display=(!q||el.getAttribute('data-title').indexOf(q)>-1)?'':'none'});
 });
 // keys
 document.addEventListener('keydown',function(e){
@@ -1563,16 +1530,15 @@ document.addEventListener('keydown',function(e){
  if(e.key==='/'){e.preventDefault();drawer(true);f.focus();return}
  if(e.key==='Escape'){drawer(false);return}
  if(e.key!=='j'&&e.key!=='k')return;
- var idx=pages.indexOf(curPage),next=idx+(e.key==='j'?1:-1);
+ var next=pages.indexOf(curPage)+(e.key==='j'?1:-1);
  if(next<0||next>=pages.length)return;
- var id=pages[next].id;if(id!=='toc')mark(pages[next].getAttribute('data-n'));
- location.hash='#'+id;
+ location.hash='#'+pages[next].id;
 });
 // checklist persistence
 var boxes=$$('.chk input'),cs={};
 try{cs=JSON.parse(localStorage.getItem('cse-checks')||'{}')}catch(e){}
 boxes.forEach(function(b,i){b.checked=!!cs[i];b.addEventListener('change',function(){cs[i]=b.checked?1:0;try{localStorage.setItem('cse-checks',JSON.stringify(cs))}catch(e){}})});
-paint();route();
+route();
 })();
 </script>
 </body>

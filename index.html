@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF9F4">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="A working reference for CSE style (The CSE Manual, 9th edition): paper structure, prose, numbers and units, nomenclature, tables and figures, citations and references.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E8C85'/%3E%3Cpath d='M21 11.5a7 7 0 1 0 0 9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>CSE Style Guide: A Working Reference (CSE Manual, 9th Edition)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +66,7 @@ button{font:inherit;color:inherit}
 .sub a{display:block;padding:4px 12px;font-size:var(--fs-xs);line-height:1.35;color:var(--muted);text-decoration:none}
 .sub a:hover,.sub a.on{color:var(--accent-ink)}
 .sub a.on{font-weight:700}
+.none{margin:12px 12px 0;font-size:var(--fs-sm);color:var(--muted)}
 .hint{margin-top:16px;font-size:var(--fs-xs);color:var(--muted)}
 .hint kbd{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:0 6px;background:var(--surface)}
 main{padding:0 max(clamp(18px,4vw,56px),env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom,0px)) max(clamp(18px,4vw,56px),env(safe-area-inset-left));min-width:0;overflow-wrap:break-word}
@@ -205,7 +208,7 @@ html.js .pg{display:none}html.js .pg.cur{display:block}
 <li class="nav-item" data-n="13" data-title="digital sources, preprints, ai use, and publication ethics digital sources, ai use, ethics"><div class="nav-row"><a class="nav-link" href="#s13"><span class="num">13</span><span class="ttl">Digital Sources, Preprints, AI Use, and Publication Ethics</span></a></div><ul class="sub"><li><a href="#s13-online-sources-and-links">Online sources and links</a></li><li><a href="#s13-preprints-data-and-software">Preprints, data, and software</a></li><li><a href="#s13-artificial-intelligence-tools">Artificial intelligence tools</a></li><li><a href="#s13-journal-metrics">Journal metrics</a></li><li><a href="#s13-ethics-checkpoints">Ethics checkpoints</a></li></ul></li>
 <li class="nav-item" data-n="14" data-title="common errors and fixes common errors and quick fixes"><div class="nav-row"><a class="nav-link" href="#s14"><span class="num">14</span><span class="ttl">Common Errors and Fixes</span></a></div></li>
 <li class="nav-item" data-n="15" data-title="one-page checklist and where to look checklist, workflow, sources"><div class="nav-row"><a class="nav-link" href="#s15"><span class="num">15</span><span class="ttl">One-Page Checklist and Where to Look</span></a></div><ul class="sub"><li><a href="#s15-checklist">Checklist</a></li><li><a href="#s15-where-to-look-in-the-manual">Where to look in the manual</a></li><li><a href="#s15-about-this-guide-and-its-sources">About this guide and its sources</a></li></ul></li>
- </ul></nav>
+ </ul><p class="none" id="none" hidden>No sections match.</p></nav>
  <p class="hint">Keys: <kbd>j</kbd> next, <kbd>k</kbd> previous, <kbd>/</kbd> find</p>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -1479,11 +1482,11 @@ function setTheme(t){root.setAttribute('data-theme',t);$('#theme').setAttribute(
 setTheme(root.getAttribute('data-theme')||'light');
 $('#theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
 // drawer
-function drawer(open){document.body.classList.toggle('nav-open',open);$('#menu').setAttribute('aria-expanded',open?'true':'false')}
+function drawer(open,restore){document.body.classList.toggle('nav-open',open);$('#menu').setAttribute('aria-expanded',open?'true':'false');if(open&&getComputedStyle(side).position==='fixed'){var l=$('.nav-item.active .nav-link')||$('.nav-link');if(l)setTimeout(function(){l.focus({preventScroll:true})},30)}else if(restore)$('#menu').focus()}
 $('#menu').addEventListener('click',function(){drawer(!document.body.classList.contains('nav-open'))});
-$('#scrim').addEventListener('click',function(){drawer(false)});
+$('#scrim').addEventListener('click',function(){drawer(false,true)});
 // paged routing: each section is its own page
-var curPage=null,pages=$$('.pg');
+var curPage=null,pages=$$('.pg'),booted=false;
 function route(){
  var h=decodeURIComponent((location.hash||'').slice(1))||'s1',el=document.getElementById(h);
  var pg=el&&el.closest?el.closest('.pg'):null;
@@ -1491,9 +1494,10 @@ function route(){
  var changed=pg!==curPage;
  pages.forEach(function(p){p.classList.toggle('cur',p===pg)});
  curPage=pg;
+ if(changed&&booted){var hd=$('h2',pg);if(hd){hd.setAttribute('tabindex','-1');hd.focus({preventScroll:true})}}
  if(el===pg){if(changed)window.scrollTo({top:0,behavior:'instant'})}
  else{el.scrollIntoView({behavior:changed||calm.matches?'instant':'smooth'})}
- spy();
+ booted=true;spy();
 }
 window.addEventListener('hashchange',route);
 // scrollspy + progress
@@ -1523,13 +1527,14 @@ var sx=null;side.addEventListener('touchstart',function(e){sx=e.touches[0].clien
 var f=$('#filter');
 f.addEventListener('input',function(){
  var q=f.value.trim().toLowerCase();
- items.forEach(function(el){el.style.display=(!q||el.getAttribute('data-title').indexOf(q)>-1)?'':'none'});
+ var shown=0;items.forEach(function(el){var ok=!q||el.getAttribute('data-title').indexOf(q)>-1;el.style.display=ok?'':'none';if(ok)shown++});
+ $('#none').hidden=!q||shown>0;
 });
 // keys
 document.addEventListener('keydown',function(e){
  var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='/'){e.preventDefault();drawer(true);f.focus();return}
- if(e.key==='Escape'){drawer(false);return}
+ if(e.key==='Escape'){drawer(false,true);return}
  if(e.key!=='j'&&e.key!=='k')return;
  var next=pages.indexOf(curPage)+(e.key==='j'?1:-1);
  if(next<0||next>=pages.length)return;
